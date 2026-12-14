@@ -913,6 +913,53 @@
 #page-bouwplanning table.log-table td.entries .chip .amt{font-family:var(--mono); color:var(--accent); margin-left:4px;}
 #page-bouwplanning table.log-table td.entries .idle{color:var(--ink-faint); font-size:11.5px; font-style:italic;}
 #page-bouwplanning footer.note{margin-top:18px; font-size:11.5px; color:var(--ink-faint); max-width:70ch;}
+#page-bouwplanning .bp-subtabs{display:flex; gap:4px; margin-bottom:16px; border-bottom:2px solid var(--brand-dark);}
+#page-bouwplanning .bp-subtab{border:none; border-radius:0; background:transparent; padding:8px 16px; font-weight:800; color:var(--ink-soft);}
+#page-bouwplanning .bp-subtab.active{background:var(--brand-dark); color:#fff;}
+#page-bouwplanning .bp-subtab:hover{background:var(--brand-dark); color:#fff;}
+#page-bouwplanning .bp-grid{grid-template-columns: 430px 1fr; margin-top:16px;}
+@media (max-width: 900px){ #page-bouwplanning .bp-grid{grid-template-columns:1fr;} }
+#page-bouwplanning table.bp-vl-table input{width:100%;}
+#page-bouwplanning table.bp-vl-table td.chk{text-align:center; width:70px;}
+#page-bouwplanning table.bp-vl-table tr.gebouwd td{opacity:.45;}
+#page-bouwplanning .bp-modus{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--ink-soft); margin-bottom:8px;}
+#page-bouwplanning .bp-modus button{font-size:11px; padding:3px 8px;}
+#page-bouwplanning .bp-wl-row{display:grid; grid-template-columns:14px 34px 1fr auto; gap:6px; align-items:center; padding:6px 4px; border-bottom:1px solid var(--line); font-size:12.5px; background:var(--panel);}
+#page-bouwplanning .bp-wl-row.dragging{opacity:.4;}
+#page-bouwplanning .bp-wl-row.drop-before{box-shadow: inset 0 3px 0 0 var(--brand-yellow);}
+#page-bouwplanning .bp-wl-row.drop-after{box-shadow: inset 0 -3px 0 0 var(--brand-yellow);}
+#page-bouwplanning .bp-wl-handle{cursor:grab; color:var(--ink-faint);}
+#page-bouwplanning .bp-soort{font-size:10px; font-weight:800; text-align:center; border-radius:3px; padding:1px 0; border:1px solid var(--brand-dark);}
+#page-bouwplanning .bp-soort.kast{background:#fff;}
+#page-bouwplanning .bp-soort.vl{background:var(--brand-dark); color:#fff;}
+#page-bouwplanning .bp-wl-naam{font-weight:700; overflow:hidden; text-overflow:ellipsis;}
+#page-bouwplanning .bp-wl-sub{font-size:11px; color:var(--ink-soft); font-weight:400;}
+#page-bouwplanning .bp-wl-klaar{font-family:var(--mono); font-size:11.5px; text-align:right; white-space:nowrap;}
+#page-bouwplanning .bp-tag{display:inline-block; font-size:10px; font-weight:700; border-radius:3px; padding:0 5px; margin-left:4px; border:1px solid var(--line-strong); background:#fff; color:var(--ink);}
+#page-bouwplanning .bp-tag.geel{background:var(--yellow); border-color:var(--yellow);}
+#page-bouwplanning .bp-tag.hand{background:var(--accent-soft); border-color:var(--brand-yellow);}
+#page-bouwplanning .bp-tag.wacht{background:#fbe4d3; border-color:var(--orange);}
+#page-bouwplanning .bp-ok{color:#2e7d32; font-weight:700;}
+#page-bouwplanning .bp-op{color:var(--orange); font-weight:700;}
+#page-bouwplanning .bp-laat{color:#b30000; font-weight:700;}
+#page-bouwplanning .bp-neutraal{color:var(--ink-soft);}
+#page-bouwplanning .bp-rood-blok{background:#fdecea; border:2px solid #b30000; border-radius:4px; padding:10px 14px; margin-bottom:14px; font-size:13px;}
+#page-bouwplanning .bp-rood-blok b{color:#b30000;}
+#page-bouwplanning .bp-grijs-blok{background:var(--panel); border:1px solid var(--line-strong); border-radius:4px; padding:10px 14px; margin-bottom:14px; font-size:12.5px; color:var(--ink-soft);}
+#page-bouwplanning .bp-blok-lijst{margin:6px 0 0; padding-left:18px;}
+#page-bouwplanning .bp-week{margin-bottom:16px;}
+#page-bouwplanning .bp-week h3{font-size:13px; font-weight:800; text-transform:uppercase; color:var(--brand-dark); margin:0 0 6px; letter-spacing:.03em;}
+#page-bouwplanning .bp-dag{background:var(--panel); border:1px solid var(--line-strong); border-radius:4px; margin-bottom:8px;}
+#page-bouwplanning .bp-dag-kop{display:flex; justify-content:space-between; gap:8px; padding:6px 10px; border-bottom:1px solid var(--line); font-size:12.5px;}
+#page-bouwplanning .bp-dag-kop .ruimte{color:var(--ink-soft); font-size:11.5px;}
+#page-bouwplanning .bp-dag.vandaag .bp-dag-kop{background:var(--accent-soft);}
+#page-bouwplanning .bp-dag-werk{padding:6px 10px; font-family:var(--mono); font-size:12.5px;}
+#page-bouwplanning .bp-dag-werk .leeg{font-family:var(--sans); color:var(--ink-faint); font-style:italic; font-size:12px;}
+#page-bouwplanning .bp-dag-pers{padding:4px 10px 8px; font-size:11.5px; color:var(--ink-soft); border-top:1px dashed var(--line);}
+#page-bouwplanning .bp-dag-pers div{margin-top:2px;}
+#page-bouwplanning .bp-dag-dun{font-size:11.5px; color:var(--ink-faint); padding:2px 10px; margin-bottom:6px;}
+#page-bouwplanning .bp-wacht{font-family:var(--sans); font-size:11.5px; color:var(--orange); margin-top:3px;}
+#page-bouwplanning table.medew-grid td.chk{text-align:center;}
 </style>
 </head>
 <body>
@@ -931,7 +978,7 @@
   <button class="page-tab active" data-page="planbord">Planbord</button>
   <button class="page-tab" data-page="orderplanning">Orderplanning</button>
   <button class="page-tab" data-page="magazijnplanning">Magazijnplanning</button>
-  <button class="page-tab" data-page="bouwplanning">Bouwplanning</button>
+  <button class="page-tab" data-page="bouwplanning">Werkplaatsplanning</button>
 </div>
 
 <div id="page-planbord">
@@ -1155,82 +1202,99 @@
 
 <div class="wrap">
   <header class="top">
-    <h1>Bouwplanning</h1>
-    <p>Geef aan hoeveel mensen er elke dag beschikbaar zijn en in welke volgorde de kasten gebouwd worden. De planner berekent dag voor dag wanneer elke order klaar is.</p>
+    <h1>Werkplaatsplanning</h1>
+    <p>Kasten (van de bordjes op het planbord) en vloerlades (hieronder in te vullen) worden door dezelfde mensen gebouwd. De planner rekent dag voor dag uit wie wat bouwt en wanneer alles klaar is.</p>
   </header>
 
-  <div class="grid">
-    <!-- LEFT: inputs -->
-    <div>
-      <section class="panel">
-        <h2>CAPACITEIT</h2>
-        <div class="body">
-          <label class="field">
-            <span class="lbl">Kasten per volle werkdag (8 uur)</span>
-            <input type="number" id="productivity" min="0.1" step="0.5" value="7">
-          </label>
-          <span class="lbl" style="display:block;margin-bottom:6px;">Medewerkers — beschikbare uren per weekdag</span>
-          <div id="medewerkersGrid"></div>
-          <button type="button" class="add" id="addMedewerker" style="margin-top:4px;">+ Medewerker toevoegen</button>
-          <p class="hint">Elke medewerker bouwt zijn eigen order, op basis van zijn eigen uren die dag. Dit patroon herhaalt elke week, tenzij je hieronder een uitzondering toevoegt.</p>
-        </div>
-      </section>
+  <div class="bp-subtabs">
+    <button type="button" class="bp-subtab active" data-bptab="planning">Planning</button>
+    <button type="button" class="bp-subtab" data-bptab="medewerkers">Medewerkers</button>
+  </div>
 
-      <section class="panel">
-        <h2>UITZONDERINGEN <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(vakantie, ziekte, andere uren)</span></h2>
-        <div class="body">
-          <table class="editor" id="exceptionsTable">
-            <thead><tr><th>Medewerker</th><th>Datum</th><th>Uren</th><th></th></tr></thead>
-            <tbody id="exceptionsBody"></tbody>
-          </table>
-          <button class="add" id="addException">+ Uitzondering toevoegen</button>
-        </div>
-      </section>
+  <!-- ===== Tabblad Planning ===== -->
+  <div id="bpTabPlanning">
+    <section class="panel">
+      <h2>VLOERLADE-RUNS <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(zelf invullen)</span></h2>
+      <div class="body">
+        <table class="editor bp-vl-table">
+          <thead><tr><th>Run / maat</th><th>Bestelnr.</th><th>Aantal</th><th>Datum aanwezig</th><th>Gewenst klaar</th><th title="Er is al aan begonnen: wordt als eerste afgemaakt">Al begonnen</th><th title="Helemaal klaar: telt niet meer mee">Gebouwd</th><th></th></tr></thead>
+          <tbody id="bpVlBody"></tbody>
+        </table>
+        <button type="button" class="add" id="bpAddVl">+ Vloerlade-run toevoegen</button>
+        <p class="hint">Een run kan gebouwd worden vanaf de dag ná "datum aanwezig" (er hoeft niets gepickt te worden). Een run wordt altijd helemaal gebouwd. Zet "Gebouwd" aan zodra hij af is; dan telt hij niet meer mee.</p>
+      </div>
+    </section>
 
-      <section class="panel">
-        <h2>ORDERS <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(automatisch uit het planbord — gebruik de pijltjes om te herschikken)</span></h2>
-        <div class="body">
-          <button type="button" id="resetOrderQueueBtn" style="width:100%; margin-bottom:10px;" title="Zet de volgorde hieronder terug naar de volgorde van de bordjes op het planbord — overschrijft elke handmatige herschikking">↻ Volgorde opnieuw bepalen vanaf planbord</button>
-          <table class="editor" id="ordersTable">
-            <thead><tr><th></th><th>Order</th><th>Kasten</th></tr></thead>
-            <tbody id="ordersBody"></tbody>
-          </table>
-          <p class="hint" id="ordersEmptyHint" style="display:none;">Nog geen orders met status goedgekeurd, op voorraad of magazijn gestart gevonden in het planbord.</p>
-        </div>
-      </section>
-    </div>
-
-    <!-- RIGHT: results -->
-    <div>
-      <section class="panel">
-        <div class="headline" id="headline"></div>
-        <div id="warnings"></div>
-        <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
-      </section>
-
-      <section class="panel">
-        <h2>ORDEROVERZICHT</h2>
-        <div class="body" style="padding:0;">
-          <table class="results" id="summaryTable">
-            <thead><tr><th>Order</th><th>Kasten</th><th>Start</th><th>Klaar</th><th>Werkdagen</th></tr></thead>
-            <tbody id="summaryBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>DAG-VOOR-DAG LOG</h2>
-        <div class="log">
-          <table class="log-table">
-            <thead><tr><th style="width:100px;">Datum</th><th style="width:90px;">Capaciteit</th><th>Wat is er gebouwd</th></tr></thead>
-            <tbody id="logBody"></tbody>
-          </table>
-        </div>
-      </section>
+    <div class="grid bp-grid">
+      <div>
+        <section class="panel">
+          <h2>WERKLIJST</h2>
+          <div class="body">
+            <div id="bpModus" class="bp-modus"></div>
+            <div id="bpWerklijst"></div>
+            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "gewenst klaar" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Sleep een regel om de volgorde zelf te bepalen.</p>
+          </div>
+        </section>
+      </div>
+      <div>
+        <div id="bpOnplanbaar"></div>
+        <div id="bpWeken"></div>
+      </div>
     </div>
   </div>
 
-  <footer class="note">Vuistregel: elke beschikbare persoon werkt de orderlijst van boven naar beneden af. Als iemand een order eerder op de dag afrondt, begint diegene meteen aan de volgende nog niet opgepakte order — er kunnen dus meerdere orders tegelijk in uitvoering zijn. Een order die eenmaal is opgepakt, blijft bij diezelfde persoon totdat hij klaar is, ook over vrije dagen heen.</footer>
+  <!-- ===== Tabblad Medewerkers ===== -->
+  <div id="bpTabMedewerkers" style="display:none;">
+    <section class="panel">
+      <h2>CAPACITEIT</h2>
+      <div class="body">
+        <div class="row-inline" style="gap:16px; flex-wrap:wrap;">
+          <label class="field" style="flex:1; min-width:200px;">
+            <span class="lbl">Kasten per persoon per volle werkdag (8 uur)</span>
+            <input type="number" id="productivity" min="0.1" step="0.5" value="7">
+          </label>
+          <label class="field" style="flex:1; min-width:200px;">
+            <span class="lbl">Vloerlades per persoon per volle werkdag (8 uur)</span>
+            <input type="number" id="bpVlPerDag" min="0.1" step="0.5" value="5">
+          </label>
+        </div>
+        <p class="hint">Per persoon per dag wordt naar beneden afgerond op hele kasten en vloerlades. Voorbeeld: na 3 kasten past er nog 2 vloerlades, niet 2,86.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>MEDEWERKERS <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(uren per weekdag)</span></h2>
+      <div class="body">
+        <div id="medewerkersGrid"></div>
+        <button type="button" class="add" id="addMedewerker" style="margin-top:4px;">+ Medewerker toevoegen</button>
+        <p class="hint">K = kan kasten bouwen, VL = kan vloerlades bouwen. Per dag beginnen eerst wie alleen kasten kan, dan wie alleen vloerlades kan, en daarna wie allebei kan.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>AFWEZIG <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(vakantie, ziekte — per periode)</span></h2>
+      <div class="body">
+        <table class="editor">
+          <thead><tr><th>Medewerker</th><th>Van</th><th>Tot en met</th><th></th></tr></thead>
+          <tbody id="bpAfwezigBody"></tbody>
+        </table>
+        <button class="add" id="bpAddAfwezig">+ Afwezigheid toevoegen</button>
+        <p class="hint">Is iemand afwezig terwijl hij aan een order bezig was, dan komt die order vrij en maakt een ander hem af.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ANDERE UREN OP EEN DAG <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(bijv. halve dag)</span></h2>
+      <div class="body">
+        <table class="editor" id="exceptionsTable">
+          <thead><tr><th>Medewerker</th><th>Datum</th><th>Uren</th><th></th></tr></thead>
+          <tbody id="exceptionsBody"></tbody>
+        </table>
+        <button class="add" id="addException">+ Andere uren toevoegen</button>
+        <p class="hint">0 uur telt als afwezig (order komt vrij).</p>
+      </div>
+    </section>
+  </div>
 </div>
 
 </div><!-- /#page-bouwplanning -->
@@ -1239,7 +1303,7 @@
 <div class="mz-wrap">
   <header class="mz-top">
     <h1>Orderplanning</h1>
-    <p>Eén overzicht per order: wanneer gebeurt wat, van binnenkomst tot bezorging. Automatisch afgeleid uit Planbord, Bouwplanning en Magazijnplanning.</p>
+    <p>Eén overzicht per order: wanneer gebeurt wat, van binnenkomst tot bezorging. Automatisch afgeleid uit Planbord, Werkplaatsplanning en Magazijnplanning.</p>
   </header>
   <section class="mz-panel">
     <div class="mz-body" style="padding:0; overflow-x:auto;">
@@ -1259,7 +1323,7 @@
 <div class="mz-wrap">
   <header class="mz-top">
     <h1>Magazijnplanning</h1>
-    <p>Overzicht van pick-, controle- en laadwerk per dag, automatisch afgeleid uit de bordjes op het planbord en verdeeld over de beschikbare uren hieronder. Dit is een leidraad, geen harde planning zoals bij Bouwplanning.</p>
+    <p>Overzicht van pick-, controle- en laadwerk per dag, automatisch afgeleid uit de bordjes op het planbord en verdeeld over de beschikbare uren hieronder. Dit is een leidraad, geen harde planning zoals bij Werkplaatsplanning.</p>
   </header>
 
   <div class="mz-grid">
@@ -1452,6 +1516,28 @@ if(!mockDb){
   mockDb = { nextId: 1, items: {} };
   const seedId = "item" + (mockDb.nextId++);
   mockDb.items[SHARED_KEY] = { id: seedId, fields: { Title: SHARED_KEY, Data: JSON.stringify(buildSeedData()) } };
+  mockSaveDb(mockDb);
+}
+// Voorbeeld-bouwplanning (alleen testversie): een paar medewerkers en vloerlade-runs, zodat de Bouwplanning meteen
+// iets laat zien. Alles is daarna gewoon aan te passen of te verwijderen.
+if(!mockDb.items["bouwplanning-data-v1"]){
+  const bpSeed = {
+    productivity: 7, vlPerDag: 5,
+    medewerkers: [
+      { id:"mSalih",  naam:"Salih",  uren:{0:0,1:8,2:8,3:8,4:8,5:8,6:0}, kasten:true,  vloerlades:true },
+      { id:"mKhalil", naam:"Khalil", uren:{0:0,1:8,2:8,3:8,4:8,5:0,6:0}, kasten:true,  vloerlades:false },
+      { id:"mDaan",   naam:"Daan",   uren:{0:0,1:8,2:8,3:8,4:0,5:0,6:0}, kasten:false, vloerlades:true }
+    ],
+    exceptions: [], afwezig: [], orders: [],
+    vlRuns: [
+      { id:"vSeed1", run:"FD 1200x600", bestelnummer:"B-24101", aantal:12, datumAanwezig:mockAddDays(-2), gewensteEinddatum:mockAddDays(6), gestart:false, gebouwd:false, samenwerken:false },
+      { id:"vSeed2", run:"FD 1400x800", bestelnummer:"B-24102", aantal:6,  datumAanwezig:mockAddDays(1),  gewensteEinddatum:"", gestart:false, gebouwd:false, samenwerken:false },
+      { id:"vSeed3", run:"FD 1000x500", bestelnummer:"B-24107", aantal:20, datumAanwezig:mockAddDays(5),  gewensteEinddatum:mockAddDays(12), gestart:false, gebouwd:false, samenwerken:false }
+    ],
+    handVolgorde: null, handmatig: [], samen: {}
+  };
+  const bpSeedId = "item" + (mockDb.nextId++);
+  mockDb.items["bouwplanning-data-v1"] = { id: bpSeedId, fields: { Title: "bouwplanning-data-v1", Data: JSON.stringify(bpSeed) } };
   mockSaveDb(mockDb);
 }
 
@@ -2778,19 +2864,27 @@ document.querySelectorAll(".page-tab").forEach(btn => {
 <script>
 (function(){
   var WEEKDAY_NAMES = ['zo','ma','di','wo','do','vr','za'];
+  var WEEKDAY_LANG = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
   var MONTH_NAMES = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   // medewerker.uren is keyed by JS getDay(): 0=Sun..6=Sat. UI displays Mon..Sun order.
   var UI_ORDER = [1,2,3,4,5,6,0]; // Mon..Sun as getDay indices
 
   function genMedewerkerId(){ return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function genId(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
   var state = {
-    productivity: 7, // kasten per volle werkdag (8 uur)
+    productivity: 7, // kasten per persoon per volle werkdag (8 uur)
+    vlPerDag: 5,     // vloerlades per persoon per volle werkdag (8 uur)
     medewerkers: [
-      { id: genMedewerkerId(), naam: 'Medewerker 1', uren: {0:0,1:8,2:8,3:8,4:8,5:8,6:0} }
+      { id: genMedewerkerId(), naam: 'Medewerker 1', uren: {0:0,1:8,2:8,3:8,4:8,5:8,6:0}, kasten: true, vloerlades: true }
     ],
     exceptions: [], // [{medewerkerId, date, uren}] — uren op die datum overschrijft het weekpatroon van díe medewerker
-    orders: []
+    afwezig: [],    // [{id, medewerkerId, van, tot}] — afwezig per periode (tot en met)
+    orders: [],     // kasten-orders, automatisch uit de bordjes op het planbord
+    vlRuns: [],     // [{id, run, bestelnummer, aantal, datumAanwezig, gewensteEinddatum, gestart, gebouwd, samenwerken}]
+    handVolgorde: null, // null = automatische volgorde; anders de zelf gesleepte volgorde (lijst van ids)
+    handmatig: [],      // ids die met de hand versleept zijn (voor het labeltje "met de hand")
+    samen: {}           // id -> true: meerdere mensen mogen tegelijk aan deze order/run werken
   };
 
   // Eenmalige omzetting van het oude formaat (aantal personen per weekdag) naar het nieuwe (medewerkers met
@@ -2829,6 +2923,23 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     return parsed;
   }
 
+  // Vult velden aan die in een eerder opgeslagen bouwplanning nog niet bestonden (vloerlades, afwezigheid,
+  // vaardigheden per medewerker) — bestaande gegevens blijven zoals ze waren.
+  function vulNieuweVeldenAan(parsed){
+    if (!parsed) return parsed;
+    if (parsed.vlPerDag === undefined) parsed.vlPerDag = 5;
+    if (!parsed.afwezig) parsed.afwezig = [];
+    if (!parsed.vlRuns) parsed.vlRuns = [];
+    if (parsed.handVolgorde === undefined) parsed.handVolgorde = null;
+    if (!parsed.handmatig) parsed.handmatig = [];
+    if (!parsed.samen) parsed.samen = {};
+    (parsed.medewerkers||[]).forEach(function(m){
+      if (m.kasten === undefined) m.kasten = true;
+      if (m.vloerlades === undefined) m.vloerlades = true;
+    });
+    return parsed;
+  }
+
   function nextMonday(){
     var d = new Date();
     d.setHours(0,0,0,0);
@@ -2849,14 +2960,20 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     var parts = s.split('-').map(Number);
     return new Date(parts[0], parts[1]-1, parts[2]);
   }
-  function shortDate(d){
-    return WEEKDAY_NAMES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTH_NAMES[d.getMonth()];
+  function addDaysIso(iso, n){
+    var d = fromIso(iso); d.setDate(d.getDate()+n); return isoOf(d);
   }
-  function addDays(d, n){
-    var r = new Date(d);
-    r.setDate(r.getDate()+n);
-    return r;
+  function dagenTussen(a, b){ return Math.round((fromIso(b) - fromIso(a))/86400000); }
+  function kortDatum(iso){ if(!iso) return '—'; var d = fromIso(iso); return WEEKDAY_NAMES[d.getDay()] + ' ' + d.getDate() + ' ' + MONTH_NAMES[d.getMonth()]; }
+  function dm(iso){ if(!iso) return ''; var d = fromIso(iso); return ('0'+d.getDate()).slice(-2) + '-' + ('0'+(d.getMonth()+1)).slice(-2); }
+  function isoWeek(iso){
+    var d = fromIso(iso);
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n);
+    var y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil(((t - y) / 864e5 + 1) / 7);
   }
+  function vandaagIso(){ var d = new Date(); d.setHours(0,0,0,0); return isoOf(d); }
 
   // ---------- persistence (shared — everyone sees the same plan) ----------
   var BP_KEY = 'bouwplanning-data-v1';
@@ -2885,7 +3002,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         var json = item.fields.Data || "{}";
         lastSavedBP = json;
         var parsed = JSON.parse(json);
-        if (parsed) parsed = migreerOudeCapaciteit(parsed);
+        if (parsed) parsed = vulNieuweVeldenAan(migreerOudeCapaciteit(parsed));
         if (parsed && parsed.orders && parsed.medewerkers) state = parsed;
         // is de opgeslagen data onverwacht leeg/onbruikbaar, dan laten we de vorige waarden gewoon staan
         // (niet overschrijven) — anders zou een netwerkhapering de ingevulde capaciteit kunnen resetten
@@ -2896,6 +3013,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   }
   async function pollBP(){
     if (bpSaveInFlight > 0) return;
+    if (bezigMetTypen()) return; // niet onder iemands vingers de invulvelden vervangen
     try{
       var item = await graphGetItemByKey(BP_KEY);
       if (item){
@@ -2904,37 +3022,581 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         if (json !== lastSavedBP){
           lastSavedBP = json;
           var parsed = JSON.parse(json);
-          if (parsed) parsed = migreerOudeCapaciteit(parsed);
+          if (parsed) parsed = vulNieuweVeldenAan(migreerOudeCapaciteit(parsed));
           if (parsed && parsed.orders && parsed.medewerkers){
             state = parsed;
-            if(!dragInProgress){ renderMedewerkersGrid(); renderExceptions(); renderOrders(); recalcView(); }
+            if(!dragInProgress){ renderAlleInvoer(); recalcView(); }
           }
         }
       }
     }catch(e){ /* ignore */ }
   }
+  function bezigMetTypen(){
+    var a = document.activeElement;
+    var page = document.getElementById('page-bouwplanning');
+    return !!(a && page && page.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'SELECT'));
+  }
 
-  // ---------- simulation ----------
-  // De echte dag-voor-dag bouwsimulatie draait sinds de koppeling met Magazijnplanning niet meer hier, maar in
-  // de gecombineerde simulatie in de Magazijnplanning-module (die weet wanneer een order gepickt is, en dat
-  // bepaalt wanneer de bouw mag beginnen). Deze module levert alleen nog de rij en de capaciteit aan (zie de
-  // bridge-functies verderop) en toont het resultaat.
-  var WINDOW_DAYS = 15;
-
-  // Uren die een medewerker op een specifieke datum beschikbaar is: de uitzondering voor die medewerker+datum
-  // (indien aanwezig), anders zijn/haar gewone weekpatroon.
-  function urenVoorMedewerkerOpDag(medewerker, iso, weekday){
+  // ---------- beschikbaarheid medewerkers ----------
+  function afwezigPeriode(m, iso){
+    return (state.afwezig||[]).some(function(a){ return a.medewerkerId === m.id && a.van && a.van <= iso && iso <= (a.tot || a.van); });
+  }
+  function uitzondering(m, iso){
     for (var i=0; i<state.exceptions.length; i++){
       var e = state.exceptions[i];
-      if (e.medewerkerId === medewerker.id && e.date === iso) return Number(e.uren)||0;
+      if (e.medewerkerId === m.id && e.date === iso) return e;
     }
-    return Number(medewerker.uren[weekday])||0;
+    return null;
   }
-  function capaciteitVoorMedewerkerOpDag(medewerker, iso, weekday){
-    return (urenVoorMedewerkerOpDag(medewerker, iso, weekday)/8) * (Number(state.productivity)||0);
+  // Uren die een medewerker op een datum beschikbaar is: afwezig = 0, anders de uitzondering voor die dag
+  // (indien aanwezig), anders zijn/haar gewone weekpatroon.
+  function urenOp(m, iso, weekday){
+    if (afwezigPeriode(m, iso)) return 0;
+    var e = uitzondering(m, iso);
+    if (e) return Number(e.uren)||0;
+    return Number(m.uren[weekday])||0;
+  }
+  // Echt afwezig (vakantie, ziek, 0 uur ingevuld) — dan komt een order waar hij/zij mee bezig was vrij. Een dag
+  // die gewoon geen vaste werkdag is, telt hier NIET als afwezig: dan blijft de order bij die persoon.
+  function echtAfwezig(m, iso){
+    if (afwezigPeriode(m, iso)) return true;
+    var e = uitzondering(m, iso);
+    return !!(e && (Number(e.uren)||0) <= 0);
+  }
+  function isBouwWerkdag(weekday){
+    return state.medewerkers.some(function(m){ return (Number(m.uren[weekday])||0) > 0; });
+  }
+  // Aantal bouw-werkdagen ná vanIso tot en met totIso (bij een verstreken datum: het (negatieve) kalenderverschil).
+  function werkdagenTot(vanIso, totIso){
+    if (totIso <= vanIso) return dagenTussen(vanIso, totIso);
+    var n = 0, cur = vanIso, guard = 0;
+    while (cur < totIso && guard < 400){ cur = addDaysIso(cur, 1); if (isBouwWerkdag(fromIso(cur).getDay())) n++; guard++; }
+    return n;
   }
 
-  // ---------- rendering ----------
+  // ---------- de rekenregels ----------
+  // De planner draait dag voor dag mee in de gecombineerde simulatie van Magazijnplanning (die weet wanneer een
+  // kasten-order gepickt is). Per dag levert hij terug welke kasten-orders die dag klaar zijn met bouwen, zodat
+  // Magazijnplanning daarna de controle kan inplannen.
+  //
+  // Capaciteit: per persoon per dag (uren/8) "dag". Een kast kost 1/kasten-per-dag, een vloerlade 1/vloerlades-
+  // per-dag. Per persoon per dag wordt naar beneden afgerond op hele stuks.
+  var EPS = 1e-9;
+  function vergelijkSleutel(a, b){
+    for (var i=0; i<a.length; i++){
+      if (a[i] < b[i]) return -1;
+      if (a[i] > b[i]) return 1;
+    }
+    return 0;
+  }
+  function maakBouwDagPlanner(ctx){
+    var byOrder = ctx.byOrder || {};
+    var today = ctx.today || vandaagIso();
+    var LOOK = ctx.lookahead || 14;
+    var kpd = Number(state.productivity)||0, vpd = Number(state.vlPerDag)||0;
+    var kostKast = kpd > 0 ? 1/kpd : Infinity, kostVl = vpd > 0 ? 1/vpd : Infinity;
+    var handIdx = {};
+    var handModus = !!(state.handVolgorde && state.handVolgorde.length);
+    if (handModus) state.handVolgorde.forEach(function(id, i){ handIdx[id] = i; });
+
+    var items = [];
+    (state.orders||[]).forEach(function(o){
+      var mo = byOrder[o.sourceId];
+      if (!mo || !mo.needsBuild) return; // al gebouwd of al klaar — hoort niet (meer) in de bouwplanning
+      var id = 'k:' + o.sourceId;
+      items.push({
+        id: id, soort: 'kast', sourceId: o.sourceId, naam: (o.ordernr || '(geen nr.)') + (o.klant ? ' ' + o.klant : ''),
+        aantal: Number(o.amount)||0, deadline: o.dayKey || '', aanwezig: o.aanwezigDatum || '',
+        geel: o.status === 'yellow', spoed: !!o.spoed, samen: !!state.samen[id], mo: mo,
+        done: 0, owner: null, start: null, eind: null, perDag: []
+      });
+    });
+    (state.vlRuns||[]).forEach(function(r){
+      var aantal = Math.floor(Number(r.aantal)||0);
+      if (r.gebouwd || aantal <= 0) return;
+      var id = 'v:' + r.id;
+      items.push({
+        id: id, soort: 'vl', runId: r.id, naam: 'VL ' + (r.run || '?'), aantal: aantal,
+        deadline: r.gewensteEinddatum || '', aanwezig: r.datumAanwezig || '',
+        geel: !!r.gestart, spoed: false, samen: !!r.samenwerken,
+        done: 0, owner: null, start: null, eind: null, perDag: []
+      });
+    });
+    var personen = state.medewerkers.map(function(m){
+      return { m: m, kasten: m.kasten !== false, vl: m.vloerlades !== false };
+    });
+    var dagen = [];
+    var laatsteDag = null;
+
+    function kost(it){ return it.soort === 'kast' ? kostKast : kostVl; }
+    function open(it){ return it.done < it.aantal; }
+    // Mag er vandaag aan gewerkt worden?
+    function beschikbaar(it, iso){
+      if (it.done > 0 || it.geel) return true; // al mee bezig — altijd afmaken
+      if (it.soort === 'vl') return !!it.aanwezig && iso > it.aanwezig; // pas de dag ná "aanwezig"
+      var mo = it.mo;
+      if (dagenTussen(today, it.deadline) > LOOK) return false; // leverdatum meer dan 2 weken vooruit
+      if (!mo.pickedOnIso) return false; // nog niet gepickt door Magazijnplanning
+      var vanaf = it.spoed ? mo.pickedOnIso : addDaysIso(mo.pickedOnIso, 1);
+      return vanaf <= iso;
+    }
+    // Lager = eerder aan de beurt.
+    function sleutel(it, iso){
+      if (it.geel || it.done > 0) return [0, it.deadline || '9999-99-99', ''];
+      if (handModus){
+        var hi = handIdx.hasOwnProperty(it.id) ? handIdx[it.id] : 100000;
+        return [1, ('000000' + hi).slice(-6), it.deadline || '9999-99-99'];
+      }
+      if (it.soort === 'kast'){
+        var off = werkdagenTot(iso, it.deadline);
+        if (off <= 2 || (it.spoed && off <= 7)) return [1, it.deadline, ''];
+        return [3, it.deadline, ''];
+      }
+      if (it.deadline){
+        var nodig = Math.ceil((it.aantal - it.done) / (vpd || 1));
+        var beschikbareDagen = werkdagenTot(iso, it.deadline) + 1; // vandaag telt mee
+        if (beschikbareDagen <= nodig + 1) return [1, it.deadline, '']; // krap (1 dag speling)
+      }
+      return [2, it.aanwezig || '9999-99-99', ''];
+    }
+
+    function dag(iso){
+      laatsteDag = iso;
+      var weekday = fromIso(iso).getDay();
+      var klaarKasten = [];
+      // Is de persoon die aan iets bezig was vandaag echt afwezig, dan komt dat werk vrij.
+      items.forEach(function(it){
+        if (!it.owner) return;
+        var p = personen.filter(function(x){ return x.m.id === it.owner; })[0];
+        if (!p || echtAfwezig(p.m, iso)) it.owner = null;
+      });
+      var ppl = [];
+      personen.forEach(function(p){
+        var u = urenOp(p.m, iso, weekday);
+        if (u > 0) ppl.push({ p: p, cap: u/8, left: u/8, doet: [] });
+      });
+      var vandaag = [];
+      function kan(pp, it){ return it.soort === 'kast' ? pp.p.kasten : pp.p.vl; }
+      function neem(pp, it){
+        var k = Math.min(Math.floor(pp.left / kost(it) + EPS), it.aantal - it.done);
+        if (k <= 0) return false;
+        pp.left -= k * kost(it);
+        it.done += k;
+        if (!it.start) it.start = iso;
+        if (it.done >= it.aantal){
+          it.eind = iso; it.owner = null;
+          if (it.soort === 'kast') klaarKasten.push(it.sourceId);
+        } else if (!it.samen){
+          it.owner = pp.p.m.id;
+        }
+        it.perDag.push({ iso: iso, k: k, wie: pp.p.m.id });
+        pp.doet.push({ it: it, k: k, cum: it.done });
+        var bestaand = vandaag.filter(function(v){ return v.it === it; })[0];
+        if (bestaand){ bestaand.k += k; bestaand.cum = it.done; } else vandaag.push({ it: it, k: k, cum: it.done });
+        return true;
+      }
+      function werk(pp){
+        // 1. eerst afmaken waar deze persoon al mee bezig was
+        items.forEach(function(it){ if (it.owner === pp.p.m.id && open(it) && kan(pp, it)) neem(pp, it); });
+        // 2. daarna steeds het belangrijkste wat vandaag kan
+        for (var guard = 0; guard < 200; guard++){
+          var beste = null, besteSleutel = null;
+          items.forEach(function(it){
+            if (!open(it) || !kan(pp, it)) return;
+            if (!(it.samen || !it.owner || it.owner === pp.p.m.id)) return;
+            if (pp.left + EPS < kost(it)) return;
+            if (!beschikbaar(it, iso)) return;
+            var s = sleutel(it, iso);
+            if (!beste || vergelijkSleutel(s, besteSleutel) < 0){ beste = it; besteSleutel = s; }
+          });
+          if (!beste || !neem(pp, beste)) break;
+        }
+      }
+      // Eerst wie alleen kasten kan, dan wie alleen vloerlades kan, dan de allrounders.
+      ppl.filter(function(x){ return x.p.kasten && !x.p.vl; }).forEach(werk);
+      ppl.filter(function(x){ return x.p.vl && !x.p.kasten; }).forEach(werk);
+      ppl.filter(function(x){ return x.p.kasten && x.p.vl; }).forEach(werk);
+
+      var ruimteK = 0, ruimteV = 0;
+      ppl.forEach(function(x){
+        if (x.p.kasten && kostKast < Infinity) ruimteK += Math.floor(x.cap / kostKast + EPS);
+        if (x.p.vl && kostVl < Infinity) ruimteV += Math.floor(x.cap / kostVl + EPS);
+      });
+      // Wacht er werk dat bovenaan staat maar nog niet kan (alleen bij de zelf gesleepte volgorde)?
+      var wacht = [];
+      if (handModus){
+        items.forEach(function(it){
+          if (open(it) && state.handmatig.indexOf(it.id) !== -1 && !beschikbaar(it, iso)) wacht.push(it);
+        });
+      }
+      dagen.push({ iso: iso, weekday: weekday, ppl: ppl, regels: vandaag, ruimteK: ruimteK, ruimteV: ruimteV, wacht: wacht });
+      return klaarKasten;
+    }
+
+    // Na het venster van Magazijnplanning (2 weken) gewoon doorrekenen tot alles af is, zodat ook een lange
+    // vloerlade-run of een order die over het venster heen loopt een "gepland klaar" krijgt. Er wordt daar
+    // niets nieuws meer gepickt, dus kasten die nog niet gepickt zijn blijven dan staan.
+    function afronden(){
+      var iso = laatsteDag ? laatsteDag : addDaysIso(today, -1);
+      var laatsteAanwezig = items.reduce(function(m, it){ return (it.soort === 'vl' && it.aanwezig > m) ? it.aanwezig : m; }, '');
+      var stil = 0;
+      for (var n = 0; n < 400 && items.some(open); n++){
+        iso = addDaysIso(iso, 1);
+        dag(iso);
+        var d = dagen[dagen.length - 1];
+        if (!d.regels.length && iso > laatsteAanwezig){ if (++stil >= 30) break; } else stil = 0;
+      }
+      while (dagen.length && !dagen[dagen.length-1].regels.length && dagen[dagen.length-1].iso > today) dagen.pop();
+      return { items: items, dagen: dagen, today: today, handModus: handModus, lookahead: LOOK, kostKast: kostKast, kostVl: kostVl, sleutel: sleutel, beschikbaar: beschikbaar };
+    }
+
+    return { dag: dag, afronden: afronden };
+  }
+  window.maakBouwDagPlanner = maakBouwDagPlanner;
+
+  // ---------- weergave ----------
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  // Noortjes notatie: "5639 DMI 7/8 (7)" = 7 van de 8 vandaag, 7 in totaal klaar. In één dag helemaal af:
+  // "5638 DMI 4".
+  function notatie(it, k, cum){
+    if (k === it.aantal) return it.naam + ' ' + k;
+    return it.naam + ' ' + k + '/' + it.aantal + ' (' + cum + ')';
+  }
+  function klaarKlasse(it){
+    if (!it.eind) return 'bp-laat';
+    if (!it.deadline) return 'bp-neutraal';
+    if (it.eind < it.deadline) return 'bp-ok';
+    if (it.eind === it.deadline) return 'bp-op';
+    return 'bp-laat';
+  }
+  function waaromNietIngepland(it, res){
+    var mo = it.mo;
+    var heeftK = state.medewerkers.some(function(m){ return m.kasten !== false; });
+    var heeftV = state.medewerkers.some(function(m){ return m.vloerlades !== false; });
+    if (it.soort === 'vl'){
+      if (!heeftV) return { rood: true, tekst: 'niemand kan vloerlades bouwen' };
+      if (!it.aanwezig) return { rood: true, tekst: 'datum aanwezig ontbreekt' };
+      return { rood: true, tekst: 'past niet in de planning' };
+    }
+    if (!heeftK) return { rood: true, tekst: 'niemand kan kasten bouwen' };
+    if (!it.geel && dagenTussen(res.today, it.deadline) > res.lookahead) return { rood: false, tekst: 'leverdatum meer dan 2 weken vooruit' };
+    if (!it.geel && mo && !mo.pickedOnIso) return { rood: it.deadline <= addDaysIso(res.today, res.lookahead), tekst: 'nog niet gepickt door het magazijn' };
+    return { rood: true, tekst: 'past niet in de planning' };
+  }
+
+  var lastBouwResult = null;
+  var laatsteWerklijstIds = [];
+
+  function werklijstVolgorde(res){
+    var lijst = res.items.slice();
+    // automatische volgorde: zoals de planner ze oppakt (begindatum), daarna wat nog moet wachten op voorrang
+    lijst.sort(function(a, b){
+      var sa = a.start || '9999-99-99', sb = b.start || '9999-99-99';
+      if (sa !== sb) return sa < sb ? -1 : 1;
+      var ka = res.sleutel(a, res.today), kb = res.sleutel(b, res.today);
+      var c = vergelijkSleutel(ka, kb);
+      if (c) return c;
+      return (a.deadline || '') < (b.deadline || '') ? -1 : 1;
+    });
+    if (res.handModus){
+      var pos = {};
+      state.handVolgorde.forEach(function(id, i){ pos[id] = i; });
+      var bekend = lijst.filter(function(it){ return pos.hasOwnProperty(it.id); });
+      var nieuw = lijst.filter(function(it){ return !pos.hasOwnProperty(it.id); });
+      bekend.sort(function(a, b){ return pos[a.id] - pos[b.id]; });
+      // werk waar al aan begonnen is, staat altijd bovenaan
+      var bezig = bekend.filter(function(it){ return it.geel; });
+      var rest = bekend.filter(function(it){ return !it.geel; });
+      lijst = bezig.concat(rest, nieuw);
+    }
+    return lijst;
+  }
+
+  var draggedId = null;
+  var dragInProgress = false;
+  function renderWerklijst(res){
+    var el = document.getElementById('bpWerklijst');
+    var modus = document.getElementById('bpModus');
+    el.innerHTML = '';
+    modus.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = res.handModus ? 'Volgorde: zelf bepaald (gesleept)' : 'Volgorde: automatisch (voorstel van de planner)';
+    modus.appendChild(span);
+    if (res.handModus){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '↻ Terug naar automatisch';
+      btn.addEventListener('click', function(){ state.handVolgorde = null; state.handmatig = []; recalc(); });
+      modus.appendChild(btn);
+    }
+    var lijst = werklijstVolgorde(res);
+    laatsteWerklijstIds = lijst.map(function(it){ return it.id; });
+    if (!lijst.length){
+      el.innerHTML = '<p class="hint">Nog geen kasten of vloerlades om te bouwen.</p>';
+      return;
+    }
+    var pos = res.handModus ? (function(){ var p = {}; state.handVolgorde.forEach(function(id, i){ p[id] = i; }); return p; })() : null;
+    lijst.forEach(function(it){
+      var row = document.createElement('div');
+      row.className = 'bp-wl-row';
+      row.draggable = true;
+      row.dataset.id = it.id;
+
+      var handle = document.createElement('span'); handle.className = 'bp-wl-handle'; handle.textContent = '⠿'; handle.title = 'Sleep om de volgorde zelf te bepalen';
+      var soort = document.createElement('span'); soort.className = 'bp-soort ' + it.soort; soort.textContent = it.soort === 'kast' ? 'KAST' : 'VL';
+
+      var mid = document.createElement('div');
+      var naam = document.createElement('div'); naam.className = 'bp-wl-naam';
+      naam.appendChild(document.createTextNode(it.naam + ' · ' + it.aantal + 'x'));
+      if (it.geel) { var t1 = document.createElement('span'); t1.className = 'bp-tag geel'; t1.textContent = it.soort === 'kast' ? 'wordt gebouwd' : 'al begonnen'; naam.appendChild(t1); }
+      if (it.spoed) { var t2 = document.createElement('span'); t2.className = 'bp-tag'; t2.textContent = 'spoed'; naam.appendChild(t2); }
+      if (state.handmatig.indexOf(it.id) !== -1) { var t3 = document.createElement('span'); t3.className = 'bp-tag hand'; t3.textContent = 'met de hand'; naam.appendChild(t3); }
+      if (pos && !pos.hasOwnProperty(it.id)) { var t4 = document.createElement('span'); t4.className = 'bp-tag hand'; t4.textContent = 'nieuw'; t4.title = 'Nieuw sinds je de volgorde zelf hebt bepaald — staat onderaan tot je hem versleept'; naam.appendChild(t4); }
+      if (res.handModus && state.handmatig.indexOf(it.id) !== -1 && it.done < it.aantal && !res.beschikbaar(it, res.today) && it.start !== res.today){
+        var t5 = document.createElement('span'); t5.className = 'bp-tag wacht';
+        t5.textContent = it.soort === 'kast' ? 'wacht op picken' : 'nog niet aanwezig';
+        naam.appendChild(t5);
+      }
+      var sub = document.createElement('div'); sub.className = 'bp-wl-sub';
+      var delen = [];
+      if (it.soort === 'kast'){
+        delen.push('planbord ' + dm(it.deadline));
+        if (!it.geel && it.mo){
+          if (it.mo.pickedOnIso === '0000-00-00') delen.push('gepickt');
+          else if (it.mo.pickedOnIso) delen.push('gepickt ' + dm(it.mo.pickedOnIso));
+          else delen.push('nog niet gepickt');
+        }
+      } else {
+        delen.push(it.aanwezig ? 'aanwezig ' + dm(it.aanwezig) : 'datum aanwezig ontbreekt');
+        if (it.deadline) delen.push('gewenst klaar ' + dm(it.deadline));
+      }
+      sub.textContent = delen.join(' · ');
+      var samenLbl = document.createElement('label');
+      samenLbl.style.cssText = 'margin-left:6px; cursor:pointer;';
+      samenLbl.title = 'Meerdere mensen mogen tegelijk aan deze order/run werken';
+      var samenCb = document.createElement('input'); samenCb.type = 'checkbox'; samenCb.checked = it.samen; samenCb.style.cssText = 'vertical-align:middle; margin:0 2px 0 0;';
+      samenCb.addEventListener('change', function(){
+        if (it.soort === 'vl'){
+          var r = state.vlRuns.filter(function(x){ return x.id === it.runId; })[0];
+          if (r) r.samenwerken = samenCb.checked;
+          renderVlRuns();
+        } else {
+          if (samenCb.checked) state.samen[it.id] = true; else delete state.samen[it.id];
+        }
+        recalc();
+      });
+      samenLbl.appendChild(samenCb); samenLbl.appendChild(document.createTextNode('samenwerken'));
+      sub.appendChild(samenLbl);
+      mid.appendChild(naam); mid.appendChild(sub);
+
+      var klaar = document.createElement('div'); klaar.className = 'bp-wl-klaar';
+      if (it.eind){
+        klaar.innerHTML = '<span class="' + klaarKlasse(it) + '">klaar ' + escapeHtml(kortDatum(it.eind)) + '</span>' +
+          (it.deadline && it.eind === it.deadline ? '<div class="bp-wl-sub bp-op">op de datum</div>' : '') +
+          (it.deadline && it.eind > it.deadline ? '<div class="bp-wl-sub bp-laat">te laat</div>' : '');
+      } else {
+        var w = waaromNietIngepland(it, res);
+        klaar.innerHTML = '<span class="' + (w.rood ? 'bp-laat' : 'bp-neutraal') + '">niet ingepland</span>';
+      }
+      row.appendChild(handle); row.appendChild(soort); row.appendChild(mid); row.appendChild(klaar);
+
+      row.addEventListener('dragstart', function(e){
+        draggedId = it.id; dragInProgress = true; row.classList.add('dragging');
+        try{ e.dataTransfer.setData('text/plain', it.id); e.dataTransfer.effectAllowed = 'move'; }catch(err){}
+      });
+      row.addEventListener('dragend', function(){ dragInProgress = false; draggedId = null; row.classList.remove('dragging'); });
+      row.addEventListener('dragover', function(e){
+        if (!draggedId || draggedId === it.id) return;
+        e.preventDefault();
+        var rect = row.getBoundingClientRect();
+        var before = (e.clientY - rect.top) < rect.height / 2;
+        row.classList.toggle('drop-before', before);
+        row.classList.toggle('drop-after', !before);
+      });
+      row.addEventListener('dragleave', function(){ row.classList.remove('drop-before', 'drop-after'); });
+      row.addEventListener('drop', function(e){
+        if (!draggedId || draggedId === it.id) return;
+        e.preventDefault();
+        var before = row.classList.contains('drop-before');
+        row.classList.remove('drop-before', 'drop-after');
+        verplaats(draggedId, it.id, before);
+        draggedId = null; dragInProgress = false;
+      });
+      el.appendChild(row);
+    });
+  }
+  // Slepen: de getoonde volgorde wordt vanaf nu de vaste volgorde, met de versleepte regel op zijn nieuwe plek.
+  function verplaats(id, doelId, ervoor){
+    var ids = laatsteWerklijstIds.slice();
+    var van = ids.indexOf(id);
+    if (van === -1) return;
+    ids.splice(van, 1);
+    var naar = ids.indexOf(doelId);
+    if (naar === -1) return;
+    ids.splice(ervoor ? naar : naar + 1, 0, id);
+    state.handVolgorde = ids;
+    if (state.handmatig.indexOf(id) === -1) state.handmatig.push(id);
+    recalc();
+  }
+  window.bpVerplaats = verplaats; // voor de geautomatiseerde tests
+
+  function renderOnplanbaar(res){
+    var el = document.getElementById('bpOnplanbaar');
+    el.innerHTML = '';
+    var rood = [], grijs = [];
+    res.items.forEach(function(it){
+      if (it.eind) return;
+      var w = waaromNietIngepland(it, res);
+      (w.rood ? rood : grijs).push({ it: it, w: w });
+    });
+    var laat = res.items.filter(function(it){ return it.eind && it.deadline && it.eind > it.deadline; });
+    if (rood.length || laat.length){
+      var blok = document.createElement('div'); blok.className = 'bp-rood-blok';
+      var html = '';
+      if (rood.length){
+        html += '<b>Niet in te plannen (' + rood.length + ')</b><ul class="bp-blok-lijst">' + rood.map(function(x){
+          return '<li>' + escapeHtml(x.it.naam) + ' (' + x.it.aantal + 'x): ' + escapeHtml(x.w.tekst) + (x.it.done ? ' — ' + x.it.done + ' van ' + x.it.aantal + ' gepland' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      if (laat.length){
+        html += '<b' + (rood.length ? ' style="display:block;margin-top:8px;"' : '') + '>Later klaar dan de datum (' + laat.length + ')</b><ul class="bp-blok-lijst">' + laat.map(function(it){
+          return '<li>' + escapeHtml(it.naam) + ': klaar ' + escapeHtml(kortDatum(it.eind)) + ', ' + (it.soort === 'kast' ? 'planbord ' : 'gewenst ') + escapeHtml(kortDatum(it.deadline)) + '</li>';
+        }).join('') + '</ul>';
+      }
+      blok.innerHTML = html;
+      el.appendChild(blok);
+    }
+    if (grijs.length){
+      var g = document.createElement('div'); g.className = 'bp-grijs-blok';
+      g.innerHTML = '<b>Nog niet ingepland (' + grijs.length + ')</b> — kasten-orders waarvan de leverdatum meer dan 2 weken vooruit ligt; die worden pas opgepakt als ze dichterbij komen.';
+      el.appendChild(g);
+    }
+  }
+
+  function renderDagen(res){
+    var el = document.getElementById('bpWeken');
+    el.innerHTML = '';
+    var naamVan = {};
+    state.medewerkers.forEach(function(m, i){ naamVan[m.id] = m.naam || ('Medewerker ' + (i+1)); });
+    var dagen = res.dagen.filter(function(d){ return d.iso >= res.today; });
+    if (!dagen.length){
+      el.innerHTML = '<section class="panel"><div class="body"><p class="hint">Nog niets ingepland.</p></div></section>';
+      return;
+    }
+    var weekEl = null, huidigeWeek = null;
+    dagen.forEach(function(d){
+      var wk = isoWeek(d.iso);
+      if (wk !== huidigeWeek){
+        huidigeWeek = wk;
+        weekEl = document.createElement('div'); weekEl.className = 'bp-week';
+        var h = document.createElement('h3'); h.textContent = 'Week ' + wk;
+        weekEl.appendChild(h);
+        el.appendChild(weekEl);
+      }
+      var datumTxt = WEEKDAY_LANG[d.weekday].charAt(0).toUpperCase() + WEEKDAY_LANG[d.weekday].slice(1) + ' ' + fromIso(d.iso).getDate() + ' ' + MONTH_NAMES[fromIso(d.iso).getMonth()];
+      if (!d.ppl.length){
+        if (d.weekday === 0 || d.weekday === 6) return; // weekend zonder mensen: niet tonen
+        var dun = document.createElement('div'); dun.className = 'bp-dag-dun';
+        dun.textContent = datumTxt + ' · niemand ingeroosterd';
+        weekEl.appendChild(dun);
+        return;
+      }
+      var kaart = document.createElement('div'); kaart.className = 'bp-dag' + (d.iso === res.today ? ' vandaag' : '');
+      var kop = document.createElement('div'); kop.className = 'bp-dag-kop';
+      var ruimte = [];
+      if (d.ruimteK) ruimte.push(d.ruimteK + ' kasten');
+      if (d.ruimteV) ruimte.push('tot ' + d.ruimteV + ' vloerlades');
+      kop.innerHTML = '<b>' + escapeHtml(datumTxt) + (d.iso === res.today ? ' (vandaag)' : '') + '</b><span class="ruimte">ruimte: ' + escapeHtml(ruimte.join(' of ') || '—') + '</span>';
+      kaart.appendChild(kop);
+      var werk = document.createElement('div'); werk.className = 'bp-dag-werk';
+      if (!d.regels.length){
+        werk.innerHTML = '<span class="leeg">niets te bouwen</span>';
+      } else {
+        werk.innerHTML = d.regels.map(function(r){ return escapeHtml(notatie(r.it, r.k, r.cum)); }).join('<br>');
+      }
+      if (d.wacht && d.wacht.length){
+        var wachtEl = document.createElement('div'); wachtEl.className = 'bp-wacht';
+        wachtEl.textContent = 'Wacht: ' + d.wacht.map(function(it){ return it.naam + (it.soort === 'kast' ? ' (nog niet gepickt)' : ' (nog niet aanwezig)'); }).join(', ');
+        werk.appendChild(wachtEl);
+      }
+      kaart.appendChild(werk);
+      var pers = document.createElement('div'); pers.className = 'bp-dag-pers';
+      pers.innerHTML = d.ppl.map(function(x){
+        var wat = x.doet.length ? x.doet.map(function(dd){ return notatie(dd.it, dd.k, dd.cum); }).join(' + ') : 'niets ingepland';
+        var uren = Math.round(x.cap * 8 * 10) / 10;
+        return '<div><b>' + escapeHtml(naamVan[x.p.m.id] || '?') + '</b>' + (uren !== 8 ? ' (' + uren + ' u)' : '') + ': ' + escapeHtml(wat) + '</div>';
+      }).join('');
+      kaart.appendChild(pers);
+      weekEl.appendChild(kaart);
+    });
+  }
+
+  // Verwijderen in twee klikken (eerste klik: "zeker?", tweede klik: echt weg) — zo gaat er niets per ongeluk weg.
+  function tweeKlikVerwijderen(el, doe){
+    var origineel = el.textContent, timer = null;
+    el.addEventListener('click', function(){
+      if (el.dataset.zeker === '1'){ clearTimeout(timer); doe(); return; }
+      el.dataset.zeker = '1'; el.textContent = 'zeker?';
+      timer = setTimeout(function(){ el.dataset.zeker = ''; el.textContent = origineel; }, 3000);
+    });
+  }
+
+  // ---------- invoer: vloerlade-runs ----------
+  function renderVlRuns(){
+    var body = document.getElementById('bpVlBody');
+    body.innerHTML = '';
+    // nog te bouwen eerst (op datum aanwezig), gebouwde runs onderaan
+    var lijst = state.vlRuns.slice().sort(function(a, b){
+      if (!!a.gebouwd !== !!b.gebouwd) return a.gebouwd ? 1 : -1;
+      return (a.datumAanwezig || '9999') < (b.datumAanwezig || '9999') ? -1 : ((a.datumAanwezig || '9999') > (b.datumAanwezig || '9999') ? 1 : 0);
+    });
+    lijst.forEach(function(r){
+      var tr = document.createElement('tr');
+      if (r.gebouwd) tr.className = 'gebouwd';
+      function veld(key, type, extra){
+        var td = document.createElement('td');
+        var inp = document.createElement('input');
+        inp.type = type; inp.value = r[key] === undefined || r[key] === null ? '' : r[key];
+        if (extra) extra(inp);
+        inp.dataset.veld = key;
+        inp.addEventListener('change', function(){
+          r[key] = type === 'number' ? Math.max(0, Math.floor(Number(inp.value)||0)) : inp.value;
+          recalc();
+        });
+        td.appendChild(inp);
+        return td;
+      }
+      function vink(key){
+        var td = document.createElement('td'); td.className = 'chk';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!r[key]; cb.dataset.veld = key;
+        cb.addEventListener('change', function(){ r[key] = cb.checked; renderVlRuns(); recalc(); });
+        td.appendChild(cb);
+        return td;
+      }
+      tr.appendChild(veld('run', 'text', function(i){ i.placeholder = 'bijv. FD 1200x600'; }));
+      tr.appendChild(veld('bestelnummer', 'text'));
+      tr.appendChild(veld('aantal', 'number', function(i){ i.min = '0'; i.step = '1'; i.style.width = '64px'; }));
+      tr.appendChild(veld('datumAanwezig', 'date'));
+      tr.appendChild(veld('gewensteEinddatum', 'date'));
+      tr.appendChild(vink('gestart'));
+      tr.appendChild(vink('gebouwd'));
+      var tdDel = document.createElement('td'); tdDel.className = 'actions';
+      var del = document.createElement('button'); del.className = 'icon danger'; del.textContent = '✕'; del.title = 'Run verwijderen';
+      tweeKlikVerwijderen(del, function(){
+        state.vlRuns = state.vlRuns.filter(function(x){ return x !== r; });
+        renderVlRuns(); recalc();
+      });
+      tdDel.appendChild(del);
+      tr.appendChild(tdDel);
+      body.appendChild(tr);
+    });
+  }
+
+  // ---------- invoer: medewerkers ----------
   var WEEKDAY_ABBR_KORT = ['zo','ma','di','wo','do','vr','za'];
   function renderMedewerkersGrid(){
     var el = document.getElementById('medewerkersGrid');
@@ -2949,6 +3611,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var th = document.createElement('th'); th.textContent = WEEKDAY_ABBR_KORT[dayIdx];
       headRow.appendChild(th);
     });
+    ['K','VL'].forEach(function(t){ var th = document.createElement('th'); th.textContent = t; headRow.appendChild(th); });
     headRow.appendChild(document.createElement('th'));
     thead.appendChild(headRow);
     table.appendChild(thead);
@@ -2961,7 +3624,8 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var naamInput = document.createElement('input');
       naamInput.type = 'text'; naamInput.value = medewerker.naam || '';
       naamInput.placeholder = 'Medewerker ' + (idx+1);
-      naamInput.addEventListener('input', function(){ medewerker.naam = naamInput.value; renderExceptions(); persistNaam(); });
+      naamInput.addEventListener('input', function(){ medewerker.naam = naamInput.value; save(); });
+      naamInput.addEventListener('change', function(){ renderExceptions(); renderAfwezig(); recalcView(); });
       tdNaam.appendChild(naamInput);
       tr.appendChild(tdNaam);
 
@@ -2978,12 +3642,22 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         tr.appendChild(td);
       });
 
-      var tdDel = document.createElement('td'); tdDel.className = 'medew-del'; tdDel.textContent = '\u2715';
+      ['kasten','vloerlades'].forEach(function(key){
+        var td = document.createElement('td'); td.className = 'chk';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = medewerker[key] !== false;
+        cb.title = key === 'kasten' ? 'Kan kasten bouwen' : 'Kan vloerlades bouwen';
+        cb.addEventListener('change', function(){ medewerker[key] = cb.checked; recalc(); });
+        td.appendChild(cb);
+        tr.appendChild(td);
+      });
+
+      var tdDel = document.createElement('td'); tdDel.className = 'medew-del'; tdDel.textContent = '✕';
       tdDel.title = 'Medewerker verwijderen';
-      tdDel.addEventListener('click', function(){
+      tweeKlikVerwijderen(tdDel, function(){
         state.medewerkers.splice(idx, 1);
         state.exceptions = state.exceptions.filter(function(e){ return e.medewerkerId !== medewerker.id; });
-        renderMedewerkersGrid(); renderExceptions(); recalc();
+        state.afwezig = state.afwezig.filter(function(e){ return e.medewerkerId !== medewerker.id; });
+        renderMedewerkersGrid(); renderExceptions(); renderAfwezig(); recalc();
       });
       tr.appendChild(tdDel);
 
@@ -2991,9 +3665,37 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     });
     table.appendChild(tbody);
     el.appendChild(table);
+  }
 
-    // een kleine, aparte save zonder de hele grid opnieuw te tekenen (voorkomt focusverlies tijdens typen)
-    function persistNaam(){ save(); }
+  function medewerkerSelect(huidigId, onChange){
+    var select = document.createElement('select');
+    state.medewerkers.forEach(function(m, mi){
+      var opt = document.createElement('option');
+      opt.value = m.id; opt.textContent = m.naam || ('Medewerker ' + (mi+1));
+      if (m.id === huidigId) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.addEventListener('change', function(){ onChange(select.value); });
+    return select;
+  }
+
+  function renderAfwezig(){
+    var body = document.getElementById('bpAfwezigBody');
+    body.innerHTML = '';
+    state.afwezig.forEach(function(a, idx){
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.appendChild(medewerkerSelect(a.medewerkerId, function(v){ a.medewerkerId = v; recalc(); }));
+      var td2 = document.createElement('td'); var van = document.createElement('input'); van.type = 'date'; van.value = a.van || '';
+      van.addEventListener('change', function(){ a.van = van.value; if (!a.tot || a.tot < a.van){ a.tot = a.van; tot.value = a.tot; } recalc(); }); td2.appendChild(van);
+      var td3 = document.createElement('td'); var tot = document.createElement('input'); tot.type = 'date'; tot.value = a.tot || '';
+      tot.addEventListener('change', function(){ a.tot = tot.value; recalc(); }); td3.appendChild(tot);
+      var td4 = document.createElement('td'); td4.className = 'actions';
+      var del = document.createElement('button'); del.className = 'icon danger'; del.textContent = '✕'; del.title = 'Verwijderen';
+      del.addEventListener('click', function(){ state.afwezig.splice(idx, 1); renderAfwezig(); recalc(); });
+      td4.appendChild(del);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      body.appendChild(tr);
+    });
   }
 
   function renderExceptions(){
@@ -3003,20 +3705,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var tr = document.createElement('tr');
 
       var tdMedewerker = document.createElement('td');
-      var select = document.createElement('select');
-      state.medewerkers.forEach(function(m, mi){
-        var opt = document.createElement('option');
-        opt.value = m.id; opt.textContent = m.naam || ('Medewerker ' + (mi+1));
-        if (m.id === exc.medewerkerId) opt.selected = true;
-        select.appendChild(opt);
-      });
-      select.addEventListener('change', function(){ exc.medewerkerId = select.value; recalc(); });
-      tdMedewerker.appendChild(select);
+      tdMedewerker.appendChild(medewerkerSelect(exc.medewerkerId, function(v){ exc.medewerkerId = v; recalc(); }));
 
       var tdDate = document.createElement('td');
       var dateInput = document.createElement('input');
       dateInput.type = 'date'; dateInput.value = exc.date || '';
-      dateInput.addEventListener('input', function(){ exc.date = dateInput.value; recalc(); });
+      dateInput.addEventListener('change', function(){ exc.date = dateInput.value; recalc(); });
       tdDate.appendChild(dateInput);
 
       var tdUren = document.createElement('td'); tdUren.className='num';
@@ -3026,8 +3720,8 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       tdUren.appendChild(urenInput);
 
       var tdActions = document.createElement('td'); tdActions.className='actions';
-      var delBtn = document.createElement('button'); delBtn.className='icon danger'; delBtn.textContent='\u2715';
-      delBtn.title = 'Remove';
+      var delBtn = document.createElement('button'); delBtn.className='icon danger'; delBtn.textContent='✕';
+      delBtn.title = 'Verwijderen';
       delBtn.addEventListener('click', function(){ state.exceptions.splice(idx,1); renderExceptions(); recalc(); });
       tdActions.appendChild(delBtn);
 
@@ -3036,262 +3730,14 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     });
   }
 
-  var STATUS_KLEUR = { blue:'var(--status-blue)', red:'var(--red)', yellow:'var(--yellow)' };
-  var draggedOrder = null;
-  var dragInProgress = false;
-  function renderOrders(){
-    var body = document.getElementById('ordersBody');
-    body.innerHTML = '';
-    document.getElementById('ordersEmptyHint').style.display = state.orders.length ? 'none' : '';
-    state.orders.forEach(function(order){
-      var tr = document.createElement('tr');
-      tr.draggable = true;
-
-      tr.addEventListener('dragstart', function(){
-        draggedOrder = order;
-        dragInProgress = true;
-        tr.classList.add('dragging');
-      });
-      tr.addEventListener('dragend', function(){
-        dragInProgress = false;
-        tr.classList.remove('dragging');
-      });
-      tr.addEventListener('dragover', function(e){
-        if (!draggedOrder || draggedOrder === order) return;
-        e.preventDefault();
-        var rect = tr.getBoundingClientRect();
-        var before = (e.clientY - rect.top) < rect.height / 2;
-        tr.classList.toggle('drop-before', before);
-        tr.classList.toggle('drop-after', !before);
-      });
-      tr.addEventListener('dragleave', function(){
-        tr.classList.remove('drop-before', 'drop-after');
-      });
-      tr.addEventListener('drop', function(e){
-        if (!draggedOrder || draggedOrder === order) return;
-        e.preventDefault();
-        var before = tr.classList.contains('drop-before');
-        tr.classList.remove('drop-before', 'drop-after');
-        var fromIdx = state.orders.indexOf(draggedOrder);
-        if (fromIdx === -1) return;
-        state.orders.splice(fromIdx, 1);
-        var toIdx = state.orders.indexOf(order);
-        var insertAt = before ? toIdx : toIdx + 1;
-        state.orders.splice(insertAt, 0, draggedOrder);
-        draggedOrder = null;
-        renderOrders(); recalc();
-      });
-
-      var tdHandle = document.createElement('td'); tdHandle.className='drag-handle'; tdHandle.textContent='\u283f';
-      tdHandle.title = 'Sleep om te herschikken';
-
-      var tdName = document.createElement('td');
-      var dot = document.createElement('span');
-      dot.style.cssText = 'display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;border:1px solid rgba(28,36,48,.25);background:' + (STATUS_KLEUR[order.status] || '#ffffff') + ';';
-      tdName.appendChild(dot);
-      tdName.appendChild(document.createTextNode(order.name));
-
-      var tdAmt = document.createElement('td'); tdAmt.className='num';
-      tdAmt.textContent = order.amount + 'x';
-
-      tr.appendChild(tdHandle); tr.appendChild(tdName); tr.appendChild(tdAmt);
-      body.appendChild(tr);
-    });
+  function renderAlleInvoer(){
+    document.getElementById('productivity').value = state.productivity;
+    document.getElementById('bpVlPerDag').value = state.vlPerDag;
+    renderMedewerkersGrid(); renderExceptions(); renderAfwezig(); renderVlRuns();
   }
 
-  function renderHeadlineAndWarnings(result){
-    var headline = document.getElementById('headline');
-    var warningsEl = document.getElementById('warnings');
-    warningsEl.innerHTML = '';
-
-    if (result.warnings.length){
-      result.warnings.forEach(function(w){
-        var div = document.createElement('div');
-        div.className = 'warn';
-        div.textContent = w;
-        warningsEl.appendChild(div);
-      });
-    }
-
-    var totalKasten = 0;
-    result.orders.forEach(function(o){ totalKasten += o.amount; });
-
-    headline.innerHTML = '';
-    var kicker = document.createElement('div'); kicker.className='kicker';
-    kicker.textContent = totalKasten + ' kasten in ' + result.orders.length + ' order' + (result.orders.length===1?'':'s');
-    headline.appendChild(kicker);
-  }
-
-  var STATUS_BAR_KLEUR = { '':'var(--ink-faint)', blue:'var(--status-blue)', red:'var(--red)', yellow:'var(--yellow)' };
-
-  // Sorteert een KOPIE van de orders op werkelijke bouw-startdatum (nog niet begonnen orders onderaan) — puur
-  // voor de weergave. De rij bepaalt sinds de koppeling met Magazijnplanning niet meer wanneer iets gebouwd
-  // wordt (dat volgt nu uit wat al gepickt en urgent is), dus de rij-volgorde komt niet meer vanzelf overeen
-  // met de bouwvolgorde. Zonder deze sortering zou de grafiek/tabel orders door elkaar tonen ten opzichte van
-  // wanneer ze daadwerkelijk gebouwd worden. Nooit `result.orders` zelf herschikken: de dagoverzicht-regels
-  // (renderLog) verwijzen naar orders op hun oorspronkelijke plek in die array.
-  function chronologischeBouwvolgorde(orders){
-    return orders.slice().sort(function(a,b){
-      if(a.startDate === b.startDate) return 0;
-      if(!a.startDate) return 1;
-      if(!b.startDate) return -1;
-      return a.startDate < b.startDate ? -1 : 1;
-    });
-  }
-
-  function renderGantt(result){
-    var el = document.getElementById('gantt');
-    el.innerHTML = '';
-    var orders = chronologischeBouwvolgorde(result.orders.filter(function(o){ return o.amount>0; }));
-    if (!orders.length) return;
-
-    var totalDays = WINDOW_DAYS;
-    var winStart = result.startDate;
-
-    function peopleOn(d){
-      var iso = isoOf(d);
-      var weekday = d.getDay();
-      var totaal = 0;
-      state.medewerkers.forEach(function(m){ totaal += capaciteitVoorMedewerkerOpDag(m, iso, weekday); });
-      return totaal;
-    }
-
-    var wrap = document.createElement('div');
-    wrap.className = 'ov-wrap';
-
-    var labels = document.createElement('div');
-    labels.className = 'ov-labels';
-    var spacer = document.createElement('div');
-    spacer.className = 'ov-label-spacer';
-    labels.appendChild(spacer);
-    orders.forEach(function(o){
-      var lr = document.createElement('div');
-      lr.className = 'ov-label-row';
-      var dot = document.createElement('span');
-      dot.className = 'ov-dot';
-      dot.style.background = STATUS_BAR_KLEUR[o.status] || 'var(--accent)';
-      var nm = document.createElement('span');
-      nm.className = 'ov-name';
-      nm.textContent = o.name;
-      var amt = document.createElement('span');
-      amt.className = 'ov-amt';
-      amt.textContent = o.amount + 'x';
-      lr.appendChild(dot); lr.appendChild(nm); lr.appendChild(amt);
-      labels.appendChild(lr);
-    });
-    wrap.appendChild(labels);
-
-    var chart = document.createElement('div');
-    chart.className = 'ov-chart';
-    chart.style.minWidth = Math.max(480, totalDays*46) + 'px';
-
-    var gridBg = document.createElement('div');
-    gridBg.className = 'ov-grid-bg';
-    gridBg.style.gridTemplateColumns = 'repeat(' + totalDays + ', 1fr)';
-    for (var g=0; g<totalDays; g++){
-      var gday = addDays(winStart, g);
-      var col = document.createElement('div');
-      col.className = 'ov-col' + (peopleOn(gday)<=0 ? ' zero-cap' : '') + (g===1 ? ' today' : '') + (gday.getDay()===1 ? ' mon' : '');
-      gridBg.appendChild(col);
-    }
-    chart.appendChild(gridBg);
-
-    var axis = document.createElement('div');
-    axis.className = 'ov-axis';
-    axis.style.gridTemplateColumns = 'repeat(' + totalDays + ', 1fr)';
-    for (var d=0; d<totalDays; d++){
-      var day = addDays(winStart, d);
-      var cell = document.createElement('div');
-      cell.className = 'ov-axis-cell' + (d===1 ? ' today' : '');
-      cell.textContent = (day.getDate()===1 || d===0) ? (MONTH_NAMES[day.getMonth()]+' '+day.getDate()) : String(day.getDate());
-      cell.title = (d===0 ? 'Gisteren' : d===1 ? 'Vandaag' : shortDate(day));
-      axis.appendChild(cell);
-    }
-    chart.appendChild(axis);
-
-    var bars = document.createElement('div');
-    bars.className = 'ov-bars';
-    orders.forEach(function(o){
-      var row = document.createElement('div');
-      row.className = 'ov-bar-row';
-      if (o.startDate){
-        var startOffset = Math.round((fromIso(o.startDate) - winStart)/86400000);
-        var endOffset = o.finishDate ? Math.round((fromIso(o.finishDate) - winStart)/86400000) : (totalDays-1);
-        endOffset = Math.min(endOffset, totalDays-1);
-        var span = Math.max(1, endOffset - startOffset + 1);
-        var bar = document.createElement('div');
-        bar.className = 'ov-bar';
-        bar.style.background = 'transparent';
-        bar.style.borderColor = STATUS_BAR_KLEUR[o.status] || 'var(--accent)';
-        bar.style.color = 'var(--ink)';
-        bar.style.left = (startOffset/totalDays*100) + '%';
-        bar.style.width = (span/totalDays*100) + '%';
-        var nameSpan = document.createElement('span'); nameSpan.textContent = o.name;
-        var amtSpan = document.createElement('span'); amtSpan.className='amt'; amtSpan.textContent = o.amount+'x';
-        bar.appendChild(nameSpan); bar.appendChild(amtSpan);
-        bar.title = o.name + ' \u2014 ' + shortDate(fromIso(o.startDate)) + (o.finishDate ? (' \u2192 ' + shortDate(fromIso(o.finishDate))) : ' (loopt door na dit venster)');
-        row.appendChild(bar);
-      }
-      bars.appendChild(row);
-    });
-    chart.appendChild(bars);
-
-    wrap.appendChild(chart);
-    el.appendChild(wrap);
-  }
-
-  function renderSummary(result){
-    var body = document.getElementById('summaryBody');
-    body.innerHTML = '';
-    chronologischeBouwvolgorde(result.orders).forEach(function(o){
-      var tr = document.createElement('tr');
-      var workingDays = o.dailyLog.length;
-      tr.innerHTML =
-        '<td class="name">'+escapeHtml(o.name)+'</td>' +
-        '<td>'+o.amount+'</td>' +
-        '<td>'+(o.startDate ? shortDate(fromIso(o.startDate)) : '\u2014')+'</td>' +
-        '<td>'+(o.finishDate ? shortDate(fromIso(o.finishDate)) : '\u2014')+'</td>' +
-        '<td>'+(workingDays || '\u2014')+'</td>';
-      body.appendChild(tr);
-    });
-  }
-
-  function renderLog(result){
-    var body = document.getElementById('logBody');
-    body.innerHTML = '';
-    result.dayLog.forEach(function(day){
-      var tr = document.createElement('tr');
-      if (day.weekday===0 || day.weekday===6) tr.className='weekend';
-      var dateTd = document.createElement('td'); dateTd.className='date';
-      dateTd.textContent = shortDate(fromIso(day.date));
-      var capTd = document.createElement('td'); capTd.className='cap';
-      capTd.textContent = day.people + 'p \u00b7 ' + day.capacity;
-      var entriesTd = document.createElement('td'); entriesTd.className='entries';
-      if (!day.entries.length){
-        var idle = document.createElement('span'); idle.className='idle'; idle.textContent='niets gebouwd';
-        entriesTd.appendChild(idle);
-      } else {
-        day.entries.forEach(function(e){
-          var order = result.orders[e.orderIdx];
-          var chip = document.createElement('span'); chip.className='chip';
-          chip.innerHTML = escapeHtml(order.name) + '<span class="amt">+'+e.amount+(e.finished?' \u2713':'')+'</span>';
-          entriesTd.appendChild(chip);
-        });
-      }
-      tr.appendChild(dateTd); tr.appendChild(capTd); tr.appendChild(entriesTd);
-      body.appendChild(tr);
-    });
-  }
-
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
-
-  // Verzamelt alle orders met kasten die in de bouwplanning thuishoren (nog niet gereed/uitgeleverd),
-  // met hun positie op het planbord (dag + plek binnen die dag) — gebruikt door zowel het bijwerken
-  // als het (op verzoek) helemaal opnieuw bepalen van de volgorde.
+  // ---------- kasten-orders uit het planbord ----------
+  // Verzamelt alle orders met kasten die in de bouwplanning thuishoren (nog niet gereed/uitgeleverd).
   function collectOrderCandidates(){
     var pb = (typeof window.getPlanbordState === 'function') ? window.getPlanbordState() : null;
     var found = [];
@@ -3322,33 +3768,6 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     };
   }
 
-  // Zet de volgorde van de orderlijst volledig terug naar de volgorde op het planbord (dag voor dag, en binnen
-  // een dag op plek van het bordje) — overschrijft elke handmatige herschikking. Twee uitzonderingen op die
-  // planbord-volgorde: kasten met status geel (al in de werkplaats) komen altijd bovenaan, en spoed-orders
-  // krijgen voorrang op de rest. Verder wordt hier NIETS zelf "slim" uitgerekend of opgevuld — geen gaatjes
-  // opvullen, geen simulatie — puur een vaste sortering. Wat er daarna gebeurt (welke dag welke order aan de
-  // beurt is) bepaalt de rij zelf, strikt van boven naar beneden.
-  function prioriteitVoorKnop(f){
-    if (f.status === 'yellow') return 0; // al in de werkplaats: altijd bovenaan
-    if (f.spoed) return 1; // spoed: voorrang op de planbord-volgorde
-    return 2;
-  }
-  function resetOrderQueueFromPlanbord(){
-    var pb = (typeof window.getPlanbordState === 'function') ? window.getPlanbordState() : null;
-    if (!pb || !pb.cards) return; // planbord nog niet geladen — niets om op te resetten
-    var found = collectOrderCandidates();
-    found.sort(function(a,b){
-      var pa = prioriteitVoorKnop(a), pbb = prioriteitVoorKnop(b);
-      if (pa !== pbb) return pa - pbb;
-      if (a.dayKey !== b.dayKey) return a.dayKey < b.dayKey ? -1 : 1;
-      return a.dayIdx - b.dayIdx;
-    });
-    state.orders = found.map(orderRecordFromCandidate);
-
-    renderOrders();
-    recalc();
-  }
-
   // Onthoudt (alleen lokaal, niet opgeslagen) hoe vaak een order op rij niet meer gevonden is op het planbord —
   // zodat een order niet meteen uit de rij verdwijnt bij één trage of gemiste ververs-cyclus (bijv. door een
   // hapering in de verbinding, of terwijl iemand anders tegelijk aan het bewerken is).
@@ -3364,8 +3783,6 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     var existing = state.orders || [];
     var changed = false;
 
-    // pas een order echt verwijderen als hij een paar keer ACHTER ELKAAR niet gevonden wordt — één gemiste
-    // cyclus is meestal maar tijdelijk en mag de order niet meteen uit de rij laten verdwijnen.
     var MISSING_TRIES = 3;
     var kept = existing.filter(function(o){
       if (foundById.hasOwnProperty(o.sourceId)){
@@ -3377,11 +3794,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     });
     if (kept.length !== existing.length) changed = true;
 
-    // update fields — de volgorde zelf raken we hier nooit aan; alleen de knop "volgorde opnieuw bepalen" mag
-    // de rangschikking wijzigen, dus een statuswijziging verplaatst een order niet meer in de wachtrij.
     kept.forEach(function(o){
       var f = foundById[o.sourceId];
-      if (!f) return; // deze order wordt nu even "vastgehouden" ondanks een gemiste cyclus — velden laten zoals ze waren
+      if (!f) return;
       var newName = (f.ordernr || '(geen nr.)') + (f.klant ? (' · ' + f.klant) : '');
       if (o.ordernr!==f.ordernr || o.klant!==f.klant || o.amount!==f.amount || o.name!==newName || o.status!==f.status ||
           o.generalStatus!==f.generalStatus || o.spoed!==f.spoed || o.aanwezigDatum!==f.aanwezigDatum || o.dayKey!==f.dayKey){
@@ -3391,22 +3806,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       }
     });
 
-    // brand-new orders: schuiven op hun eigen planborddag de wachtrij in (niet zomaar achteraan) — anders
-    // krijgt een oudere order die het eigenlijk al eerder nodig heeft onterecht voorrang op een nieuwkomer.
-    // Bestaande orders — en een eventuele handmatige herschikking daarvan — blijven verder ongemoeid.
     var nieuw = found.filter(function(f){ return !kept.some(function(o){ return o.sourceId === f.sourceId; }); });
     if (nieuw.length){
-      nieuw.sort(function(a,b){
-        if (a.dayKey !== b.dayKey) return a.dayKey < b.dayKey ? -1 : 1;
-        return a.dayIdx - b.dayIdx;
-      });
-      nieuw.forEach(function(f){
-        var insertAt = kept.length;
-        for (var i=0; i<kept.length; i++){
-          if (kept[i].dayKey && kept[i].dayKey > f.dayKey){ insertAt = i; break; }
-        }
-        kept.splice(insertAt, 0, orderRecordFromCandidate(f));
-      });
+      nieuw.forEach(function(f){ kept.push(orderRecordFromCandidate(f)); });
       changed = true;
     }
 
@@ -3417,18 +3819,18 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     return changed;
   }
 
-  var lastBouwResult = null;
-  // Het echte bouwschema komt sinds de koppeling met Magazijnplanning niet meer uit een eigen berekening hier,
-  // maar uit de gecombineerde simulatie daar (die weet wanneer een order gepickt is, en dat bepaalt wanneer de
-  // bouw mag beginnen) — deze module levert alleen de rij en de capaciteit aan (zie de bridge-functies hieronder).
+  // Het bouwschema wordt berekend in de gecombineerde simulatie van Magazijnplanning (die weet wanneer een
+  // order gepickt is); die roept hiervoor maakBouwDagPlanner hierboven aan.
   function recalcView(){
     var result = (typeof window.getCombinedBouwResult === 'function') ? window.getCombinedBouwResult() : null;
-    if (!result) result = {orders:[], dayLog:[], warnings:[], startDate: addDays(new Date(), -1)};
+    if (!result || !result.items){
+      var p = maakBouwDagPlanner({ byOrder: {}, today: vandaagIso(), lookahead: 14 });
+      result = p.afronden();
+    }
     lastBouwResult = result;
-    renderHeadlineAndWarnings(result);
-    renderGantt(result);
-    renderSummary(result);
-    renderLog(result);
+    renderOnplanbaar(result);
+    renderWerklijst(result);
+    renderDagen(result);
   }
   function recalc(){
     save();
@@ -3441,40 +3843,51 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   async function init(){
     await load();
 
-    document.getElementById('productivity').value = state.productivity;
     document.getElementById('productivity').addEventListener('input', function(e){
       state.productivity = Number(e.target.value)||0; recalc();
+    });
+    document.getElementById('bpVlPerDag').addEventListener('input', function(e){
+      state.vlPerDag = Number(e.target.value)||0; recalc();
     });
 
     document.getElementById('addException').addEventListener('click', function(){
       state.exceptions.push({medewerkerId: state.medewerkers.length ? state.medewerkers[0].id : null, date:isoOf(nextMonday()), uren:0});
       renderExceptions(); recalc();
     });
-
+    document.getElementById('bpAddAfwezig').addEventListener('click', function(){
+      var ma = isoOf(nextMonday());
+      state.afwezig.push({ id: genId('a'), medewerkerId: state.medewerkers.length ? state.medewerkers[0].id : null, van: ma, tot: addDaysIso(ma, 4) });
+      renderAfwezig(); recalc();
+    });
     document.getElementById('addMedewerker').addEventListener('click', function(){
-      state.medewerkers.push({ id: genMedewerkerId(), naam: 'Medewerker ' + (state.medewerkers.length+1), uren: {0:0,1:8,2:8,3:8,4:8,5:8,6:0} });
+      state.medewerkers.push({ id: genMedewerkerId(), naam: 'Medewerker ' + (state.medewerkers.length+1), uren: {0:0,1:8,2:8,3:8,4:8,5:8,6:0}, kasten: true, vloerlades: true });
       renderMedewerkersGrid(); recalc();
     });
-
-    document.getElementById('resetOrderQueueBtn').addEventListener('click', function(){
-      resetOrderQueueFromPlanbord();
+    document.getElementById('bpAddVl').addEventListener('click', function(){
+      state.vlRuns.push({ id: genId('v'), run: '', bestelnummer: '', aantal: 0, datumAanwezig: vandaagIso(), gewensteEinddatum: '', gestart: false, gebouwd: false, samenwerken: false });
+      renderVlRuns(); recalc();
+      var rijen = document.querySelectorAll('#bpVlBody input[data-veld="run"]');
+      for (var i=0; i<rijen.length; i++){ if (!rijen[i].value){ rijen[i].focus(); break; } }
+    });
+    document.querySelectorAll('#page-bouwplanning .bp-subtab').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('#page-bouwplanning .bp-subtab').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('bpTabPlanning').style.display = btn.dataset.bptab === 'planning' ? '' : 'none';
+        document.getElementById('bpTabMedewerkers').style.display = btn.dataset.bptab === 'medewerkers' ? '' : 'none';
+      });
     });
 
-    renderMedewerkersGrid();
-    renderExceptions();
+    renderAlleInvoer();
     syncOrdersFromPlanbord();
-    renderOrders();
     recalcView(); // alleen berekenen/tonen bij het openen — niet ongevraagd terugschrijven
     setInterval(pollBP, 4000);
     setInterval(function(){
       if(dragInProgress) return;
-      if(syncOrdersFromPlanbord()){ renderOrders(); recalc(); }
+      if(syncOrdersFromPlanbord()){ recalcView(); }
     }, 4000);
-    // Het bouwschema hangt nu af van Magazijnplanning (die op zijn beurt weer bijhoudt wat hier verandert) —
-    // ververs de weergave daarom ook periodiek zonder dat er iets aan de rij zelf hoeft te wijzigen, zodat een
-    // wijziging aan de andere kant (of een trage eerste lading bij het openen) altijd binnen een paar tellen
-    // doorkomt, niet pas bij de eerstvolgende handmatige wijziging.
-    setInterval(function(){ if(!dragInProgress) recalcView(); }, 4000);
+    // Het bouwschema hangt af van Magazijnplanning — ververs de weergave daarom ook periodiek.
+    setInterval(function(){ if(!dragInProgress && !bezigMetTypen()) recalcView(); }, 4000);
   }
 
   if (window.planbordSignedInPromise){
@@ -3838,6 +4251,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
 
     var bouwDayLog = [];
     var today = mzTodayIso();
+    // De Bouwplanning (kasten + vloerlades) rekent met eigen regels; die worden hier dag voor dag aangeroepen, zodat
+    // ze weten wat Magazijnplanning al gepickt heeft, en Magazijnplanning weet wanneer de bouw klaar is.
+    var bpPlanner = (typeof window.maakBouwDagPlanner === 'function') ? window.maakBouwDagPlanner({ byOrder: byOrder, today: today, lookahead: MZ_LOOKAHEAD_DAYS }) : null;
     var prevIso = null;
 
     for(var dayOffset = 0; dayOffset < MZ_LOOKAHEAD_DAYS; dayOffset++){
@@ -3914,6 +4330,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       });
 
       // Stap 2: Bouwplanning bouwt verder, met wat Magazijnplanning tot en met vandaag heeft gepickt.
+      if(bpPlanner){
+        bpPlanner.dag(iso).forEach(function(sid){ if(byOrder[sid]) byOrder[sid].buildFinishIso = iso; });
+      } else {
       var freeList = [];
       var dayEntries = [];
       var actieveMedewerkers = 0, totaleCapaciteitVandaag = 0;
@@ -3967,6 +4386,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       if(actieveMedewerkers > 0 || dayEntries.length > 0){
         bouwDayLog.push({date:iso, weekday:weekday, people:actieveMedewerkers, capacity:totaleCapaciteitVandaag, entries:dayEntries});
       }
+      }
 
       // Stap 3: spoed-orders die zojuist (stap 2) klaar zijn met bouwen, mogen dezelfde dag nog gecontroleerd worden.
       orders.forEach(function(o){
@@ -3984,10 +4404,15 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       prevIso = iso;
     }
 
+    // Bouwplanning (kasten + vloerlades) rekent na het venster van 2 weken zelf door tot alles af is.
+    var bpResultaat = bpPlanner ? bpPlanner.afronden() : null;
+    var bpBouwVan = {};
+    if(bpResultaat) bpResultaat.items.forEach(function(it){ if(it.soort === 'kast') bpBouwVan[it.sourceId] = { startDate: it.start, finishDate: it.eind }; });
+
     // ---- Orders die aan het einde van het venster nog steeds op iets wachten, netjes tonen ----
     orders.forEach(function(o){
       if(o.klaar) return;
-      var b = bouwByOrder[o.sourceId];
+      var b = bpResultaat ? bpBouwVan[o.sourceId] : bouwByOrder[o.sourceId];
       o.bouw = b ? { start: b.startDate, finish: b.finishDate } : null;
       if(!o.picken) o.picken = { pending: true };
       if(!o.controle){
@@ -4013,7 +4438,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       return { name:r.name, amount:b.amount, remaining:b.remaining, status:r.status, sourceId:r.sourceId,
         startDate:b.startDate, finishDate:b.finishDate, dailyLog:b.dailyLog, spoed:!!r.spoed };
     });
-    lastCombinedBouwResult = { orders: bouwOrdersOut, dayLog: bouwDayLog, warnings: bouwWarnings, startDate: mzLocalYesterday() };
+    lastCombinedBouwResult = bpResultaat ? bpResultaat : { orders: bouwOrdersOut, dayLog: bouwDayLog, warnings: bouwWarnings, startDate: mzLocalYesterday() };
 
     return lastMzResult;
   }
