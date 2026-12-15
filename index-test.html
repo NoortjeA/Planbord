@@ -733,10 +733,15 @@
 .mz-page table.mz-order-table th{ text-align:left; font-weight:800; text-transform:uppercase; font-size:10.5px; letter-spacing:.2px; color:var(--muted); padding:6px 10px; border-bottom:2px solid var(--brand-dark); white-space:nowrap; }
 .mz-page table.mz-order-table td{ padding:6px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
 .mz-page table.mz-order-table tr:hover td{ background:#f7f8fa; }
+.mz-page table.mz-order-table .mz-col-status{ width:34px; padding-right:2px; }
+.mz-page table.mz-order-table .mz-col-order{ width:120px; }
 .mz-page .mz-step{ white-space:nowrap; }
 .mz-page .mz-step.warn{ color:var(--red); font-weight:700; }
 .mz-page .mz-step.pending{ color:var(--ink-faint,var(--muted)); font-style:italic; }
 .mz-page .mz-step.done{ color:var(--status-green); }
+.mz-page th.mz-sorteer{ cursor:pointer; user-select:none; white-space:nowrap; }
+.mz-page th.mz-sorteer:hover{ text-decoration:underline; text-decoration-color:var(--brand-yellow); text-underline-offset:3px; }
+.mz-page th.mz-sorteer .mz-pijl{ margin-left:4px; }
 .mz-page .mz-open-bordje{ cursor:pointer; text-decoration:underline; text-decoration-color:var(--brand-yellow); text-underline-offset:3px; }
 .mz-page .mz-open-bordje:hover{ color:var(--brand-dark); background:var(--brand-yellow); }
 
@@ -1316,7 +1321,7 @@
     <div class="mz-body" style="padding:0; overflow-x:auto;">
       <table class="mz-order-table" id="mz_order_table">
         <thead><tr>
-          <th>Order</th><th>Status</th><th>Spullen binnen</th><th>Picken</th><th>Bouw</th><th>Controle / inpak</th><th>Bezorging</th>
+          <th class="mz-sorteer mz-col-status" data-sort="status" title="Sorteren op status">St.<span class="mz-pijl"></span></th><th class="mz-sorteer mz-col-order" data-sort="nummer" title="Sorteren op ordernummer">Order<span class="mz-pijl"></span></th><th class="mz-sorteer" data-sort="dealer" title="Sorteren op dealer">Dealer<span class="mz-pijl"></span></th><th>Spullen binnen</th><th>Picken</th><th>Bouw</th><th>Controle / inpak</th><th>Bezorging</th>
         </tr></thead>
         <tbody id="mz_order_body"></tbody>
       </table>
@@ -1403,26 +1408,26 @@ function buildSeedData(){
   function put(dayKey, card){ if(!cards[dayKey]) cards[dayKey] = []; card.id = "seed"+Math.random().toString(36).slice(2,9); card.col = 0; cards[dayKey].push(card); }
 
   // Bouw-order, nog geen "datum spullen binnen" ingevuld: valt terug op de inschatting (planborddag min 2 weken).
-  put(mockBoardDay(21), { type:"order", status:"red", ordernr:"5301", klant:"Meubelstad", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"8", kastenStatus:"red", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Nog geen datum spullen binnen ingevuld — gebruikt de schatting van 2 weken voor planborddag." });
+  put(mockBoardDay(21), { type:"order", status:"red", ordernr:"5301", klant:"MST", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"8", kastenStatus:"red", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Nog geen datum spullen binnen ingevuld — gebruikt de schatting van 2 weken voor planborddag." });
 
   // Bouw-order waarvan de spullen al binnen zijn: mag nu al gepickt/gebouwd worden.
-  put(mockBoardDay(9), { type:"order", status:"red", ordernr:"5302", klant:"Interieur Van Dijk", aanwezigDatum:mockAddDays(-3), gewensteLeverdatum:"", kastenAantal:"6", kastenStatus:"red", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Spullen al 3 dagen binnen — mag gebouwd worden." });
+  put(mockBoardDay(9), { type:"order", status:"red", ordernr:"5302", klant:"IVD", aanwezigDatum:mockAddDays(-3), gewensteLeverdatum:"", kastenAantal:"6", kastenStatus:"red", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Spullen al 3 dagen binnen — mag gebouwd worden." });
 
   // Bouw-order: kasten-status handmatig al op "gepickt" gezet, ook al ligt de datum spullen binnen nog in de toekomst.
-  put(mockBoardDay(19), { type:"order", status:"yellow", ordernr:"5303", klant:"Woonhuis Bakker", aanwezigDatum:mockAddDays(15), gewensteLeverdatum:"", kastenAantal:"5", kastenStatus:"yellow", extras:[{type:"fd",code:"12",status:"yellow"}], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Kasten-status staat al op 'gepickt' (geel) — telt dus nu al mee, ook al is de datum pas over 2 weken." });
+  put(mockBoardDay(19), { type:"order", status:"yellow", ordernr:"5303", klant:"WHB", aanwezigDatum:mockAddDays(15), gewensteLeverdatum:"", kastenAantal:"5", kastenStatus:"yellow", extras:[{type:"fd",code:"12",status:"yellow"}], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Kasten-status staat al op 'gepickt' (geel) — telt dus nu al mee, ook al is de datum pas over 2 weken." });
 
   // Spoedorder: mag direct op de dag van aankomst gebouwd worden en heeft voorrang.
-  put(mockBoardDay(4), { type:"order", status:"red", ordernr:"5304", klant:"Spoedklant De Groot", aanwezigDatum:mockAddDays(0), gewensteLeverdatum:"", kastenAantal:"3", kastenStatus:"red", extras:[], spoed:true, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Spoed — spullen vandaag binnen, mag vandaag al gepickt en als eerste gebouwd worden." });
+  put(mockBoardDay(4), { type:"order", status:"red", ordernr:"5304", klant:"SDG", aanwezigDatum:mockAddDays(0), gewensteLeverdatum:"", kastenAantal:"3", kastenStatus:"red", extras:[], spoed:true, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Spoed — spullen vandaag binnen, mag vandaag al gepickt en als eerste gebouwd worden." });
 
   // Gloednieuwe order (wit): wijkt in de bouwplanning voor alles.
-  put(mockBoardDay(26), { type:"order", status:"", ordernr:"5305", klant:"Nieuwe Klant", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"4", kastenStatus:"", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Status 'wit — nieuw': laagste prioriteit in de bouwplanning." });
+  put(mockBoardDay(26), { type:"order", status:"", ordernr:"5305", klant:"NKL", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"4", kastenStatus:"", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Status 'wit — nieuw': laagste prioriteit in de bouwplanning." });
 
   // Twee niet-bouw orders, eigen bezorging, twee verschillende dealers, zelfde dag — om de bezorgsuggesties-fix te laten zien.
-  put(mockBoardDay(2), { type:"order", status:"red", ordernr:"5306", klant:"Dealer Noord", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:true, chauffeur:"", bezorgstatus:"red", opmerkingen:"" });
-  put(mockBoardDay(2), { type:"order", status:"red", ordernr:"5307", klant:"Dealer Zuid", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:true, chauffeur:"", bezorgstatus:"red", opmerkingen:"" });
+  put(mockBoardDay(2), { type:"order", status:"red", ordernr:"5306", klant:"DNO", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:true, chauffeur:"", bezorgstatus:"red", opmerkingen:"" });
+  put(mockBoardDay(2), { type:"order", status:"red", ordernr:"5307", klant:"DZU", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:true, chauffeur:"", bezorgstatus:"red", opmerkingen:"" });
 
   // Niet-bouw order zonder eigen bezorging (externe vervoerder) — hoort niet tussen de bezorgsuggesties te staan.
-  put(mockBoardDay(5), { type:"order", status:"red", ordernr:"5308", klant:"Dealer West", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Externe vervoerder — geen eigen bezorging." });
+  put(mockBoardDay(5), { type:"order", status:"red", ordernr:"5308", klant:"DWE", aanwezigDatum:"", gewensteLeverdatum:"", kastenAantal:"", kastenStatus:"", extras:[], spoed:false, eigenbezorging:false, chauffeur:"", bezorgstatus:"red", opmerkingen:"Externe vervoerder — geen eigen bezorging." });
 
   addBulkOrders(cards, put);
 
@@ -1466,9 +1471,7 @@ function mockPickKastenCombo(){
 // zo'n 3/4 met kasten en 1/4 zonder, met het totaal te bouwen kasten per week wisselend tussen 20 en 60
 // (dus soms ruim binnen de capaciteit, soms er bijna tegenaan).
 function addBulkOrders(cards, put){
-  const klanten = ["Wooncentrum De Vries","Interieurbouw Prins","Keuken & Kast Jansen","BinnenWerk Peters",
-    "Stijlvol Wonen","KastenCompany","Meubelhuis Oost","Interieur Zeeland","Van der Heijden Interieur",
-    "Design & Wonen","Kastenmakerij Noord","Wooncomfort Zuid"];
+  const klanten = ["DMI","BIW","RCKS","AWBI","VDH","KCO","MHO","IZL","DEW","KMN","WCZ","STW"];
   const weekKastenTarget = [24, 58, 20, 46]; // wisselend tussen 20 en 60, incl. dicht tegen de (week-)capaciteit aan
   let ordernr = 5401;
 
@@ -3944,7 +3947,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   var mzItemId = null;
 
   function mzFromIso(s){ var p = s.split('-').map(Number); return new Date(Date.UTC(p[0], p[1]-1, p[2])); }
-  function mzShortDate(d){ return MZ_WEEKDAY_NAMES[d.getUTCDay()] + ' ' + d.getUTCDate() + '/' + (d.getUTCMonth()+1); }
+  function mzShortDate(d){ return MZ_WEEKDAY_NAMES[d.getUTCDay()] + ' ' + String(d.getUTCDate()).padStart(2,'0') + '-' + String(d.getUTCMonth()+1).padStart(2,'0'); }
 
   async function mzSave(){
     var json = JSON.stringify(mzState);
@@ -4601,10 +4604,16 @@ document.querySelectorAll(".page-tab").forEach(btn => {
 
   // Voor Orderplanning: de datum "spullen binnen" zoals die is opgegeven, of anders de inschatting die de rest
   // van de planning ook gebruikt — zodat je in één oogopslag ziet of het om een echte of een geschatte datum gaat.
+  // Datum als "do 17-12" (Orderplanning)
+  function mzOpDatum(iso){ var d = mzFromIso(iso); return MZ_WEEKDAY_NAMES[d.getUTCDay()] + ' ' + String(d.getUTCDate()).padStart(2,'0') + '-' + String(d.getUTCMonth()+1).padStart(2,'0'); }
+  // Spullen binnen: een opgegeven datum gewoon tonen. Anders de standaard (-14 dagen met kasten, -7 zonder);
+  // alleen "schatting:" ervoor als de spullen nog niet aanwezig zijn (status wit/blauw) en de datum nog niet voorbij is.
   function mzOrderAanwezigDisplay(o){
-    if(o.aanwezigDatum) return mzShortDate(mzFromIso(o.aanwezigDatum)) + ' (opgegeven)';
+    if(o.aanwezigDatum) return mzOpDatum(o.aanwezigDatum);
     var offsetDays = o.kastenAantal > 0 ? 14 : 7;
-    return mzShortDate(mzFromIso(mzAddDaysIso(o.dayKey, -offsetDays))) + ' (schatting)';
+    var iso = mzAddDaysIso(o.dayKey, -offsetDays);
+    var nogNietAanwezig = (o.status === '' || o.status === 'blue');
+    return (nogNietAanwezig && iso >= mzTodayIso() ? 'schatting: ' : '') + mzOpDatum(iso);
   }
 
   // Hoe dichter bij klaar, hoe hoger in Orderplanning: geel bordje met groene kasten (alleen nog controle) eerst,
@@ -4642,7 +4651,30 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     }
   }
 
+  // Sorteren in Orderplanning: klik op de kop Order, Dealer of Status (nog een klik = omgekeerd). Zonder klik blijft
+  // de vaste volgorde zoals hij was. Alleen voor deze weergave, wordt niet opgeslagen.
+  var mzSort = { key: null, dir: 1 };
+  var MZ_STATUS_VOLGORDE = { '':0, blue:1, red:2, yellow:3, green:4, black:5 }; // wit, blauw, rood, geel (groen/zwart staan niet in de lijst)
+  var mzSorteerKoppenGekoppeld = false;
+  function mzKoppelSorteerKoppen(){
+    if(mzSorteerKoppenGekoppeld) return;
+    mzSorteerKoppenGekoppeld = true;
+    document.querySelectorAll('#mz_order_table th.mz-sorteer').forEach(function(th){
+      th.addEventListener('click', function(){
+        var key = th.dataset.sort;
+        if(mzSort.key === key) mzSort.dir = -mzSort.dir; else { mzSort.key = key; mzSort.dir = 1; }
+        mzRenderOrders();
+      });
+    });
+  }
+  function mzVergelijkNummer(a, b){
+    var na = parseInt(a, 10), nb = parseInt(b, 10);
+    if(!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+    return String(a).localeCompare(String(b), 'nl', { numeric: true });
+  }
+
   function mzRenderOrders(){
+    mzKoppelSorteerKoppen();
     var data = mzCollect();
     var body = document.getElementById('mz_order_body');
     var table = document.getElementById('mz_order_table');
@@ -4655,18 +4687,41 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       if(ra !== rb) return ra - rb;
       return a.dayKey === b.dayKey ? a.ordernr.localeCompare(b.ordernr) : (a.dayKey < b.dayKey ? -1 : 1);
     });
+    if(mzSort.key){
+      var basis = orders.slice(); // vaste volgorde als tweede sortering bij gelijke waarden
+      orders.sort(function(a, b){
+        var c = 0;
+        if(mzSort.key === 'nummer') c = mzVergelijkNummer(a.ordernr, b.ordernr);
+        else if(mzSort.key === 'dealer') c = (a.klant || '').localeCompare(b.klant || '', 'nl');
+        else if(mzSort.key === 'status') c = (MZ_STATUS_VOLGORDE[a.status] || 0) - (MZ_STATUS_VOLGORDE[b.status] || 0);
+        if(c) return c * mzSort.dir;
+        return basis.indexOf(a) - basis.indexOf(b);
+      });
+    }
+    document.querySelectorAll('#mz_order_table th.mz-sorteer').forEach(function(th){
+      th.querySelector('.mz-pijl').textContent = th.dataset.sort === mzSort.key ? (mzSort.dir > 0 ? '\u25B2' : '\u25BC') : '';
+    });
     table.style.display = orders.length ? '' : 'none';
     empty.style.display = orders.length ? 'none' : '';
 
     // Geschatte datums uit de vooruitblik (alle bordjes) voor stappen die nog niet in de 2-weken-planning staan.
     function schatting(td, iso, warn){
-      td.textContent = 'schatting: ' + mzShortDate(mzFromIso(iso));
+      td.textContent = 'schatting: ' + mzOpDatum((iso));
       td.classList.add('pending');
       if(warn) td.classList.add('warn');
     }
     orders.forEach(function(o){
       var tr = document.createElement('tr');
       var v = (lastVooruitblik && lastVooruitblik.byOrder) ? lastVooruitblik.byOrder[o.sourceId] : null;
+
+      var tdStatus = document.createElement('td');
+      tdStatus.className = 'mz-col-status';
+      var dot = document.createElement('span');
+      dot.style.cssText = 'display:inline-block; width:10px; height:10px; border-radius:50%; border:1px solid rgba(28,36,48,.25); margin-top:3px;';
+      dot.style.background = MZ_STATUS_COLOR[o.status] || '#ffffff';
+      dot.title = MZ_STATUS_LABEL[o.status] || '';
+      tdStatus.appendChild(dot);
+      tr.appendChild(tdStatus);
 
       var tdOrder = document.createElement('td');
       var strong = document.createElement('strong'); strong.textContent = o.ordernr;
@@ -4675,25 +4730,21 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       strong.title = 'Bordje openen en bewerken';
       strong.addEventListener('click', function(){ mzOpenBordje(o.sourceId); });
       tdOrder.appendChild(strong);
-      if(o.klant) tdOrder.appendChild(document.createTextNode(' · ' + o.klant));
-      var hint = document.createElement('div'); hint.className = 'mz-hint';
-      hint.textContent = 'planbord: ' + mzShortDate(mzFromIso(o.dayKey));
+      var hint = document.createElement('div'); hint.className = 'mz-hint'; hint.style.whiteSpace = 'nowrap';
+      hint.textContent = 'planbord: ' + mzOpDatum((o.dayKey));
       tdOrder.appendChild(hint);
       var oordeel = window.getPlanbordDeadlineOordeel(o.sourceId);
       if(oordeel){
-        var w = document.createElement('div'); w.className = 'mz-step warn';
+        var w = document.createElement('div'); w.className = 'mz-step warn'; w.style.whiteSpace = 'normal';
         w.textContent = 'Conflict: ' + oordeel.tekst;
         tdOrder.appendChild(w);
       }
       tr.appendChild(tdOrder);
 
-      var tdStatus = document.createElement('td');
-      var dot = document.createElement('span');
-      dot.style.cssText = 'display:inline-block; width:8px; height:8px; border-radius:50%; border:1px solid rgba(28,36,48,.25); margin-right:5px; vertical-align:middle;';
-      dot.style.background = MZ_STATUS_COLOR[o.status] || '#ffffff';
-      tdStatus.appendChild(dot);
-      tdStatus.appendChild(document.createTextNode(MZ_STATUS_LABEL[o.status] || '—'));
-      tr.appendChild(tdStatus);
+      var tdDealer = document.createElement('td');
+      tdDealer.textContent = o.klant || '\u2014';
+      tr.appendChild(tdDealer);
+
 
       var tdAanwezig = document.createElement('td');
       tdAanwezig.className = 'mz-step';
@@ -4704,7 +4755,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       tdPicken.className = 'mz-step';
       if(o.picken.done){
         tdPicken.classList.add('done');
-        tdPicken.textContent = 'Al gepickt (status)';
+        tdPicken.textContent = 'Al gepickt';
       } else if(o.picken.pending){
         if(v && v.picken && v.picken.task){
           schatting(tdPicken, v.picken.task.assignedDay, v.picken.task.warn);
@@ -4714,7 +4765,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         }
       } else {
         var pt = o.picken.task;
-        tdPicken.textContent = mzShortDate(mzFromIso(pt.assignedDay));
+        tdPicken.textContent = mzOpDatum((pt.assignedDay));
         if(pt.warn) tdPicken.classList.add('warn');
       }
       tr.appendChild(tdPicken);
@@ -4726,13 +4777,13 @@ document.querySelectorAll(".page-tab").forEach(btn => {
           tdBouw.textContent = 'Al gebouwd';
           tdBouw.classList.add('done');
         } else if(o.bouw && o.bouw.finish){
-          tdBouw.textContent = mzShortDate(mzFromIso(o.bouw.start)) + ' – ' + mzShortDate(mzFromIso(o.bouw.finish));
+          tdBouw.textContent = mzOpDatum(o.bouw.start);
         } else if(v && v.bouw && v.bouw.start && v.bouw.finish){
-          tdBouw.textContent = 'schatting: ' + mzShortDate(mzFromIso(v.bouw.start)) + ' – ' + mzShortDate(mzFromIso(v.bouw.finish));
+          tdBouw.textContent = 'schatting: ' + mzOpDatum(v.bouw.start);
           tdBouw.classList.add('pending');
           if(v.bouw.finish >= o.dayKey) tdBouw.classList.add('warn');
         } else if(o.bouw && o.bouw.start){
-          tdBouw.textContent = 'gestart ' + mzShortDate(mzFromIso(o.bouw.start));
+          tdBouw.textContent = 'gestart ' + mzOpDatum((o.bouw.start));
         } else {
           tdBouw.textContent = 'moet nog beginnen';
           tdBouw.classList.add('pending');
@@ -4753,7 +4804,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         }
       } else {
         var ct = o.controle.task;
-        tdControle.textContent = mzShortDate(mzFromIso(ct.assignedDay));
+        tdControle.textContent = mzOpDatum((ct.assignedDay));
         if(ct.warn) tdControle.classList.add('warn');
       }
       tr.appendChild(tdControle);
@@ -4762,7 +4813,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       tdBezorg.className = 'mz-step';
       if(o.eigenbezorging){
         var statusTxt = o.bezorgstatus === 'green' ? 'bevestigd' : o.bezorgstatus === 'yellow' ? 'gevraagd, geen reactie' : 'nog niet gebeld';
-        var voorstel = o.spoed ? 'los, zodra gereed' : (o.bezorgVoorstel ? mzShortDate(mzFromIso(o.bezorgVoorstel)) : '—');
+        var voorstel = o.spoed ? 'los, zodra gereed' : (o.bezorgVoorstel ? mzOpDatum((o.bezorgVoorstel)) : '—');
         tdBezorg.textContent = 'Eigen vervoer — ' + voorstel + ' (' + statusTxt + (o.chauffeur ? ', ' + o.chauffeur : '') + ')';
       } else {
         tdBezorg.textContent = 'Extern vervoerder, volgende dag opgehaald';
