@@ -3943,10 +3943,10 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     var controleTeLaat = !!(o.controle && o.controle.task && o.controle.task.warn);
     var nooitKlaar = !o.controleOnIso; // ook in de vooruitblik geen controle: niet in te plannen
     if(!pickTeLaat && !controleTeLaat && !nooitKlaar) return null;
-    if(pickTeLaat) return { waar: 'magazijn', tekst: 'niet op tijd gepickt (magazijn)' };
+    if(pickTeLaat) return { waar: 'magazijn', tekst: 'niet op tijd gepickt' };
     // de bouw was pas op (of na) de planborddatum klaar, of helemaal niet: dan ligt het aan de werkplaats
-    if(o.needsBuild && (!o.buildFinishIso || o.buildFinishIso >= o.dayKey)) return { waar: 'werkplaats', tekst: 'niet op tijd gebouwd (werkplaats)' };
-    return { waar: 'magazijn', tekst: 'niet op tijd gecontroleerd (magazijn)' };
+    if(o.needsBuild && (!o.buildFinishIso || o.buildFinishIso >= o.dayKey)) return { waar: 'werkplaats', tekst: 'niet op tijd gebouwd' };
+    return { waar: 'magazijn', tekst: 'niet op tijd gecontroleerd' };
   }
   window.getPlanbordDeadlineOordeel = function(cardId){
     var echt = lastMzResult && lastMzResult.byOrder ? lastMzResult.byOrder[cardId] : null;
@@ -4431,8 +4431,15 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     table.style.display = orders.length ? '' : 'none';
     empty.style.display = orders.length ? 'none' : '';
 
+    // Geschatte datums uit de vooruitblik (alle bordjes) voor stappen die nog niet in de 2-weken-planning staan.
+    function schatting(td, iso, warn){
+      td.textContent = 'schatting: ' + mzShortDate(mzFromIso(iso));
+      td.classList.add('pending');
+      if(warn) td.classList.add('warn');
+    }
     orders.forEach(function(o){
       var tr = document.createElement('tr');
+      var v = (lastVooruitblik && lastVooruitblik.byOrder) ? lastVooruitblik.byOrder[o.sourceId] : null;
 
       var tdOrder = document.createElement('td');
       var strong = document.createElement('strong'); strong.textContent = o.ordernr;
@@ -4444,7 +4451,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var oordeel = window.getPlanbordDeadlineOordeel(o.sourceId);
       if(oordeel){
         var w = document.createElement('div'); w.className = 'mz-step warn';
-        w.textContent = 'geel streepje: ' + oordeel.tekst;
+        w.textContent = 'Conflict: ' + oordeel.tekst;
         tdOrder.appendChild(w);
       }
       tr.appendChild(tdOrder);
@@ -4468,8 +4475,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         tdPicken.classList.add('done');
         tdPicken.textContent = 'Al gepickt (status)';
       } else if(o.picken.pending){
-        tdPicken.classList.add('pending');
-        tdPicken.textContent = 'nog niet ingepland';
+        if(v && v.picken && v.picken.task){
+          schatting(tdPicken, v.picken.task.assignedDay, v.picken.task.warn);
+        } else {
+          tdPicken.classList.add('pending');
+          tdPicken.textContent = 'nog niet ingepland';
+        }
       } else {
         var pt = o.picken.task;
         tdPicken.textContent = mzShortDate(mzFromIso(pt.assignedDay));
@@ -4485,6 +4496,10 @@ document.querySelectorAll(".page-tab").forEach(btn => {
           tdBouw.classList.add('done');
         } else if(o.bouw && o.bouw.finish){
           tdBouw.textContent = mzShortDate(mzFromIso(o.bouw.start)) + ' – ' + mzShortDate(mzFromIso(o.bouw.finish));
+        } else if(v && v.bouw && v.bouw.start && v.bouw.finish){
+          tdBouw.textContent = 'schatting: ' + mzShortDate(mzFromIso(v.bouw.start)) + ' – ' + mzShortDate(mzFromIso(v.bouw.finish));
+          tdBouw.classList.add('pending');
+          if(v.bouw.finish >= o.dayKey) tdBouw.classList.add('warn');
         } else if(o.bouw && o.bouw.start){
           tdBouw.textContent = 'gestart ' + mzShortDate(mzFromIso(o.bouw.start));
         } else {
@@ -4499,8 +4514,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var tdControle = document.createElement('td');
       tdControle.className = 'mz-step';
       if(o.controle.pending){
-        tdControle.textContent = o.controle.note;
-        tdControle.classList.add('pending');
+        if(v && v.controle && v.controle.task){
+          schatting(tdControle, v.controle.task.assignedDay, v.controle.task.warn);
+        } else {
+          tdControle.textContent = o.controle.note;
+          tdControle.classList.add('pending');
+        }
       } else {
         var ct = o.controle.task;
         tdControle.textContent = mzShortDate(mzFromIso(ct.assignedDay));
