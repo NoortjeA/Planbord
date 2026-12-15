@@ -1198,16 +1198,38 @@
 <div class="wrap">
   <header class="top">
     <h1>Werkplaatsplanning</h1>
-    <p>Kasten (van de bordjes op het planbord) en vloerlades (hieronder in te vullen) worden door dezelfde mensen gebouwd. De planner rekent dag voor dag uit wie wat bouwt en wanneer alles klaar is.</p>
+    <p>Kasten (van de bordjes op het planbord) en vloerlades (in te vullen op het tabblad Vloerlades) worden door dezelfde mensen gebouwd. De planner rekent dag voor dag uit wie wat bouwt en wanneer alles klaar is.</p>
   </header>
 
   <div class="bp-subtabs">
     <button type="button" class="bp-subtab active" data-bptab="planning">Planning</button>
+    <button type="button" class="bp-subtab" data-bptab="vloerlades">Vloerlades</button>
     <button type="button" class="bp-subtab" data-bptab="medewerkers">Medewerkers</button>
   </div>
 
   <!-- ===== Tabblad Planning ===== -->
   <div id="bpTabPlanning">
+
+    <div class="grid bp-grid" style="margin-top:0;">
+      <div>
+        <section class="panel">
+          <h2>WERKLIJST</h2>
+          <div class="body">
+            <div id="bpModus" class="bp-modus"></div>
+            <div id="bpWerklijst"></div>
+            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "gewenst klaar" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Orders worden om en om over de medewerkers verdeeld: wie het eerst vrij is, pakt de volgende. Sleep je een regel, dan wordt hij ook echt op die plek ingepland, ook als hij nog niet gepickt of aanwezig is (met een waarschuwing).</p>
+          </div>
+        </section>
+      </div>
+      <div>
+        <div id="bpOnplanbaar"></div>
+        <div id="bpWeken"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tabblad Vloerlades ===== -->
+  <div id="bpTabVloerlades" style="display:none;">
     <section class="panel">
       <h2>VLOERLADE-RUNS <span style="color:var(--ink-faint); font-weight:400; text-transform:none;">(zelf invullen)</span></h2>
       <div class="body">
@@ -1219,23 +1241,6 @@
         <p class="hint">Een run kan gebouwd worden vanaf de dag ná "datum aanwezig" (er hoeft niets gepickt te worden). Een run wordt altijd helemaal gebouwd. Zet "Gebouwd" aan zodra hij af is; dan telt hij niet meer mee.</p>
       </div>
     </section>
-
-    <div class="grid bp-grid">
-      <div>
-        <section class="panel">
-          <h2>WERKLIJST</h2>
-          <div class="body">
-            <div id="bpModus" class="bp-modus"></div>
-            <div id="bpWerklijst"></div>
-            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "gewenst klaar" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Sleep een regel om de volgorde zelf te bepalen.</p>
-          </div>
-        </section>
-      </div>
-      <div>
-        <div id="bpOnplanbaar"></div>
-        <div id="bpWeken"></div>
-      </div>
-    </div>
   </div>
 
   <!-- ===== Tabblad Medewerkers ===== -->
@@ -2923,9 +2928,19 @@ document.querySelectorAll(".page-tab").forEach(btn => {
 
     function kost(it){ return it.soort === 'kast' ? kostKast : kostVl; }
     function open(it){ return it.done < it.aantal; }
+    function metDeHand(it){ return handModus && state.handmatig.indexOf(it.id) !== -1; }
+    // Volgens de standaardregels klaar om te bouwen (gepickt / aanwezig)? Los van een handmatige verschuiving.
+    function volgensRegels(it, iso){
+      if (it.soort === 'vl') return !!it.aanwezig && iso > it.aanwezig;
+      var mo = it.mo;
+      if (!mo.pickedOnIso) return false;
+      var vanaf = it.spoed ? mo.pickedOnIso : addDaysIso(mo.pickedOnIso, 1);
+      return vanaf <= iso;
+    }
     // Mag er vandaag aan gewerkt worden?
     function beschikbaar(it, iso){
       if (it.done > 0 || it.geel) return true; // al mee bezig — altijd afmaken
+      if (metDeHand(it)) return true; // met de hand verschoven: de planner houdt zich aan die plek, ook als de standaardregels zeggen "nog niet"
       if (it.soort === 'vl') return !!it.aanwezig && iso > it.aanwezig; // pas de dag ná "aanwezig"
       var mo = it.mo;
       if (dagenTussen(today, it.deadline) > LOOK) return false; // leverdatum meer dan 2 weken vooruit
@@ -2950,7 +2965,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         var beschikbareDagen = werkdagenTot(iso, it.deadline) + 1; // vandaag telt mee
         if (beschikbareDagen <= nodig + 1) return [1, it.deadline, '']; // krap (1 dag speling)
       }
-      return [2, it.aanwezig || '9999-99-99', ''];
+      return [2, it.aanwezig || '9999-99-99', it.deadline || '9999-99-99']; // zelfde dag binnen: wie eerder klaar moet, eerst
     }
 
     function dag(iso){
@@ -2969,6 +2984,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         if (u > 0) ppl.push({ p: p, cap: u/8, left: u/8, doet: [] });
       });
       var vandaag = [];
+      var waarsch = []; // met de hand ingepland terwijl het volgens de standaardregels nog niet kan
       function kan(pp, it){ return it.soort === 'kast' ? pp.p.kasten : pp.p.vl; }
       function neem(pp, it){
         var k = Math.min(Math.floor(pp.left / kost(it) + EPS), it.aantal - it.done);
@@ -2982,47 +2998,52 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         } else if (!it.samen){
           it.owner = pp.p.m.id;
         }
+        if (metDeHand(it) && !volgensRegels(it, iso) && waarsch.indexOf(it) === -1) waarsch.push(it);
         it.perDag.push({ iso: iso, k: k, wie: pp.p.m.id });
         pp.doet.push({ it: it, k: k, cum: it.done });
         var bestaand = vandaag.filter(function(v){ return v.it === it; })[0];
         if (bestaand){ bestaand.k += k; bestaand.cum = it.done; } else vandaag.push({ it: it, k: k, cum: it.done });
         return true;
       }
-      function werk(pp){
-        // 1. eerst afmaken waar deze persoon al mee bezig was
-        items.forEach(function(it){ if (it.owner === pp.p.m.id && open(it) && kan(pp, it)) neem(pp, it); });
-        // 2. daarna steeds het belangrijkste wat vandaag kan
-        for (var guard = 0; guard < 200; guard++){
-          var beste = null, besteSleutel = null;
-          items.forEach(function(it){
-            if (!open(it) || !kan(pp, it)) return;
-            if (!(it.samen || !it.owner || it.owner === pp.p.m.id)) return;
-            if (pp.left + EPS < kost(it)) return;
-            if (!beschikbaar(it, iso)) return;
-            var s = sleutel(it, iso);
-            if (!beste || vergelijkSleutel(s, besteSleutel) < 0){ beste = it; besteSleutel = s; }
-          });
-          if (!beste || !neem(pp, beste)) break;
-        }
+      function besteVoor(pp){
+        var beste = null, besteSleutel = null;
+        items.forEach(function(it){
+          if (!open(it) || !kan(pp, it)) return;
+          if (!(it.samen || !it.owner || it.owner === pp.p.m.id)) return;
+          if (pp.left + EPS < kost(it)) return;
+          if (!beschikbaar(it, iso)) return;
+          var s = sleutel(it, iso);
+          if (!beste || vergelijkSleutel(s, besteSleutel) < 0){ beste = it; besteSleutel = s; }
+        });
+        return beste;
       }
-      // Eerst wie alleen kasten kan, dan wie alleen vloerlades kan, dan de allrounders.
-      ppl.filter(function(x){ return x.p.kasten && !x.p.vl; }).forEach(werk);
-      ppl.filter(function(x){ return x.p.vl && !x.p.kasten; }).forEach(werk);
-      ppl.filter(function(x){ return x.p.kasten && x.p.vl; }).forEach(werk);
+      // Volgorde bij gelijke stand: eerst wie alleen kasten kan, dan wie alleen vloerlades kan, dan de allrounders.
+      function groep(x){ return (x.p.kasten && !x.p.vl) ? 0 : ((x.p.vl && !x.p.kasten) ? 1 : 2); }
+      var rij = ppl.slice().sort(function(a, b){ return groep(a) - groep(b); });
+      // 1. iedereen maakt eerst af waar hij/zij al mee bezig was
+      rij.forEach(function(pp){
+        items.forEach(function(it){ if (it.owner === pp.p.m.id && open(it) && kan(pp, it)) neem(pp, it); });
+      });
+      // 2. daarna om en om: wie het eerst vrij is (de minste tijd al gevuld), pakt de eerstvolgende order uit de
+      //    lijst. Zo gaat order 1 naar de een, order 2 naar de ander, enz. — en worden orders die nu in de werkplaats
+      //    liggen over verschillende mensen verdeeld (één persoon kan niet aan twee orders tegelijk werken).
+      for (var guard = 0; guard < 500; guard++){
+        var kiesPp = null, kiesIt = null;
+        rij.forEach(function(pp){
+          var gebruikt = pp.cap - pp.left;
+          if (kiesPp && (kiesPp.cap - kiesPp.left) <= gebruikt + EPS) return;
+          var it = besteVoor(pp);
+          if (it){ kiesPp = pp; kiesIt = it; }
+        });
+        if (!kiesPp || !neem(kiesPp, kiesIt)) break;
+      }
 
       var ruimteK = 0, ruimteV = 0;
       ppl.forEach(function(x){
         if (x.p.kasten && kostKast < Infinity) ruimteK += Math.floor(x.cap / kostKast + EPS);
         if (x.p.vl && kostVl < Infinity) ruimteV += Math.floor(x.cap / kostVl + EPS);
       });
-      // Wacht er werk dat bovenaan staat maar nog niet kan (alleen bij de zelf gesleepte volgorde)?
-      var wacht = [];
-      if (handModus){
-        items.forEach(function(it){
-          if (open(it) && state.handmatig.indexOf(it.id) !== -1 && !beschikbaar(it, iso)) wacht.push(it);
-        });
-      }
-      dagen.push({ iso: iso, weekday: weekday, ppl: ppl, regels: vandaag, ruimteK: ruimteK, ruimteV: ruimteV, wacht: wacht });
+      dagen.push({ iso: iso, weekday: weekday, ppl: ppl, regels: vandaag, ruimteK: ruimteK, ruimteV: ruimteV, wacht: waarsch });
       return klaarKasten;
     }
 
@@ -3040,7 +3061,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         if (!d.regels.length && iso > laatsteAanwezig){ if (++stil >= 30) break; } else stil = 0;
       }
       while (dagen.length && !dagen[dagen.length-1].regels.length && dagen[dagen.length-1].iso > today) dagen.pop();
-      return { items: items, dagen: dagen, today: today, handModus: handModus, lookahead: LOOK, kostKast: kostKast, kostVl: kostVl, sleutel: sleutel, beschikbaar: beschikbaar };
+      return { items: items, dagen: dagen, today: today, handModus: handModus, lookahead: LOOK, kostKast: kostKast, kostVl: kostVl, sleutel: sleutel, beschikbaar: beschikbaar, volgensRegels: volgensRegels };
     }
 
     return { dag: dag, afronden: afronden };
@@ -3149,9 +3170,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       if (it.spoed) { var t2 = document.createElement('span'); t2.className = 'bp-tag'; t2.textContent = 'spoed'; naam.appendChild(t2); }
       if (state.handmatig.indexOf(it.id) !== -1) { var t3 = document.createElement('span'); t3.className = 'bp-tag hand'; t3.textContent = 'met de hand'; naam.appendChild(t3); }
       if (pos && !pos.hasOwnProperty(it.id)) { var t4 = document.createElement('span'); t4.className = 'bp-tag hand'; t4.textContent = 'nieuw'; t4.title = 'Nieuw sinds je de volgorde zelf hebt bepaald — staat onderaan tot je hem versleept'; naam.appendChild(t4); }
-      if (res.handModus && state.handmatig.indexOf(it.id) !== -1 && it.done < it.aantal && !res.beschikbaar(it, res.today) && it.start !== res.today){
+      if (res.handModus && state.handmatig.indexOf(it.id) !== -1 && !it.geel && it.start && !res.volgensRegels(it, it.start)){
         var t5 = document.createElement('span'); t5.className = 'bp-tag wacht';
-        t5.textContent = it.soort === 'kast' ? 'wacht op picken' : 'nog niet aanwezig';
+        t5.textContent = it.soort === 'kast' ? 'let op: nog niet gepickt' : 'let op: nog niet aanwezig';
         naam.appendChild(t5);
       }
       var sub = document.createElement('div'); sub.className = 'bp-wl-sub';
@@ -3313,7 +3334,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       }
       if (d.wacht && d.wacht.length){
         var wachtEl = document.createElement('div'); wachtEl.className = 'bp-wacht';
-        wachtEl.textContent = 'Wacht: ' + d.wacht.map(function(it){ return it.naam + (it.soort === 'kast' ? ' (nog niet gepickt)' : ' (nog niet aanwezig)'); }).join(', ');
+        wachtEl.textContent = 'Let op, met de hand ingepland: ' + d.wacht.map(function(it){ return it.naam + (it.soort === 'kast' ? ' (nog niet gepickt)' : ' (nog niet aanwezig)'); }).join(', ');
         werk.appendChild(wachtEl);
       }
       kaart.appendChild(werk);
@@ -3342,10 +3363,11 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   function renderVlRuns(){
     var body = document.getElementById('bpVlBody');
     body.innerHTML = '';
-    // nog te bouwen eerst (op datum aanwezig), gebouwde runs onderaan
+    // nog te bouwen eerst (op datum aanwezig, daarna gewenst klaar), gebouwde runs onderaan
     var lijst = state.vlRuns.slice().sort(function(a, b){
       if (!!a.gebouwd !== !!b.gebouwd) return a.gebouwd ? 1 : -1;
-      return (a.datumAanwezig || '9999') < (b.datumAanwezig || '9999') ? -1 : ((a.datumAanwezig || '9999') > (b.datumAanwezig || '9999') ? 1 : 0);
+      var ka = (a.datumAanwezig || '9999') + '|' + (a.gewensteEinddatum || '9999'), kb = (b.datumAanwezig || '9999') + '|' + (b.gewensteEinddatum || '9999');
+      return ka < kb ? -1 : (ka > kb ? 1 : 0); // op datum aanwezig, daarna op gewenst klaar
     });
     lijst.forEach(function(r){
       var tr = document.createElement('tr');
@@ -3667,6 +3689,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         document.querySelectorAll('#page-bouwplanning .bp-subtab').forEach(function(b){ b.classList.remove('active'); });
         btn.classList.add('active');
         document.getElementById('bpTabPlanning').style.display = btn.dataset.bptab === 'planning' ? '' : 'none';
+        document.getElementById('bpTabVloerlades').style.display = btn.dataset.bptab === 'vloerlades' ? '' : 'none';
         document.getElementById('bpTabMedewerkers').style.display = btn.dataset.bptab === 'medewerkers' ? '' : 'none';
       });
     });
