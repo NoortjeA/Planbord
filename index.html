@@ -1875,6 +1875,12 @@ const STATUS_COLOR = { blue:"var(--status-blue)", red:"var(--red)", yellow:"var(
 // Werkt alleen de randkleur van bestaande bordjes bij (deadline wel/niet gehaald volgens Magazijnplanning),
 // zonder het hele bord opnieuw op te bouwen — dat laatste (render()) zou een mededeling die je aan het typen
 // bent onderbreken, omdat het invoerveld dan wordt weggegooid en opnieuw aangemaakt.
+// Haalt dit bordje zijn planborddatum niet, volgens de planning van de komende 2 weken of de vooruitblik over alle
+// bordjes (magazijn + werkplaats, inclusief controle na de bouw)? Dan krijgt het het gele streepje.
+function planbordTeLaat(cardId){
+  return !!((typeof window.getPlanbordDeadlineOordeel === "function") && window.getPlanbordDeadlineOordeel(cardId));
+}
+
 function refreshCardDeadlineBorders(){
   const mzResult = (typeof window.getMagazijnResult === "function") ? window.getMagazijnResult() : null;
   if(!mzResult || !mzResult.byOrder) return;
@@ -1884,7 +1890,7 @@ function refreshCardDeadlineBorders(){
     const deadlineMissed = !!(
       (mzOrder.picken && mzOrder.picken.task && mzOrder.picken.task.warn) ||
       (mzOrder.controle && mzOrder.controle.task && mzOrder.controle.task.warn)
-    );
+    ) || planbordTeLaat(el.dataset.cardId);
     el.style.borderLeftColor = deadlineMissed ? "var(--brand-yellow)" : "var(--brand-dark)";
   });
 }
@@ -1963,10 +1969,10 @@ function renderCard(card, dayKey, wide){
     // volgens Magazijnplanning zijn deadline niet meer haalt, springt het naar het accentgeel uit de huisstijl.
     const mzResult = (typeof window.getMagazijnResult === "function") ? window.getMagazijnResult() : null;
     const mzOrder = (mzResult && mzResult.byOrder) ? mzResult.byOrder[card.id] : null;
-    const deadlineMissed = !!mzOrder && (
+    const deadlineMissed = (!!mzOrder && (
       (mzOrder.picken && mzOrder.picken.task && mzOrder.picken.task.warn) ||
       (mzOrder.controle && mzOrder.controle.task && mzOrder.controle.task.warn)
-    );
+    )) || planbordTeLaat(card.id);
     el.style.borderLeftColor = deadlineMissed ? "var(--brand-yellow)" : "var(--brand-dark)";
     el.title = [card.ordernr, card.klant].filter(Boolean).join(" · ");
 
@@ -3923,6 +3929,33 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   var lastMzResult = null;
   var lastCombinedBouwResult = null;
   window.getMagazijnResult = function(){ return lastMzResult; }; // bridge voor het Planbord
+  // Vooruitblik over alle bordjes (inschatting), alleen voor het gele streepje op het Planbord en de melding in
+  // Orderplanning. Wordt bij elke ververs-ronde opnieuw berekend (zie mzRefreshPlanbordCards).
+  var lastVooruitblik = null;
+  function mzBerekenVooruitblik(){
+    try{ lastVooruitblik = mzRunGecombineerdeSimulatie({ vooruitblik: true }); }catch(e){ console.error(e); }
+  }
+  // Haalt dit bordje zijn planborddatum niet? Kijkt naar de echte 2-weken-planning én naar de vooruitblik.
+  // Antwoord: null (op tijd) of { waar: 'magazijn' | 'werkplaats', tekst: oorzaak in gewone taal }.
+  function mzDeadlineOordeel(o){
+    if(!o || o.klaar) return null;
+    var pickTeLaat = !!(o.picken && o.picken.task && o.picken.task.warn);
+    var controleTeLaat = !!(o.controle && o.controle.task && o.controle.task.warn);
+    var nooitKlaar = !o.controleOnIso; // ook in de vooruitblik geen controle: niet in te plannen
+    if(!pickTeLaat && !controleTeLaat && !nooitKlaar) return null;
+    if(pickTeLaat) return { waar: 'magazijn', tekst: 'niet op tijd gepickt (magazijn)' };
+    // de bouw was pas op (of na) de planborddatum klaar, of helemaal niet: dan ligt het aan de werkplaats
+    if(o.needsBuild && (!o.buildFinishIso || o.buildFinishIso >= o.dayKey)) return { waar: 'werkplaats', tekst: 'niet op tijd gebouwd (werkplaats)' };
+    return { waar: 'magazijn', tekst: 'niet op tijd gecontroleerd (magazijn)' };
+  }
+  window.getPlanbordDeadlineOordeel = function(cardId){
+    var echt = lastMzResult && lastMzResult.byOrder ? lastMzResult.byOrder[cardId] : null;
+    if(echt && !echt.klaar && ((echt.picken && echt.picken.task && echt.picken.task.warn) || (echt.controle && echt.controle.task && echt.controle.task.warn))){
+      return mzDeadlineOordeel(echt);
+    }
+    var v = lastVooruitblik && lastVooruitblik.byOrder ? lastVooruitblik.byOrder[cardId] : null;
+    return v ? mzDeadlineOordeel(v) : null;
+  };
   // Bouwplanning vraagt hier zijn schema op — dat rekent (opnieuw) de hele gecombineerde simulatie door, zodat
   // Bouwplanning nooit een verouderd resultaat krijgt, ook niet vlak na het openen vóórdat Magazijnplanning
   // zelf al eens heeft ververst.
@@ -3943,7 +3976,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   // dus het minste speling) dan controle (geel), 30/31 = nodig voor morgen (eerst picken zodat de bouw morgen
   // kan beginnen, dan controle zodat het morgen weg kan), 40/41 = spoed ergens in de komende week, 50+ = verder
   // in de toekomst, per dag: eerst controle (geel → groen) dan picken (rood → picken), tot maximaal 2 weken.
-  function mzRunGecombineerdeSimulatie(){
+  function mzRunGecombineerdeSimulatie(opts){
+    // Vooruitblik (alleen voor de gele streepjes op het Planbord): rekent alle bordjes door tot ze klaar zijn, zonder
+    // de 2-weken-regel (wel met "spullen binnen"), en laat de echte 2-weken-planning hieronder ongemoeid.
+    var vooruit = !!(opts && opts.vooruitblik);
+    var LOOK = vooruit ? 100000 : MZ_LOOKAHEAD_DAYS;
+    var HORIZON = vooruit ? 400 : MZ_LOOKAHEAD_DAYS;
     var pb = (typeof window.getPlanbordState === 'function') ? window.getPlanbordState() : null;
     var bpRowRaw = (typeof window.getBouwplanningRow === 'function') ? window.getBouwplanningRow() : [];
     var bpCap = (typeof window.getBouwplanningCapaciteit === 'function') ? window.getBouwplanningCapaciteit() : {productivity:0, medewerkers:[], exceptions:[]};
@@ -3955,6 +3993,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     var bouwWarnings = [];
 
     if(!pb || !pb.cards){
+      if(vooruit) return { byOrder: {} };
       lastMzResult = { days: days, dealerGroups: dealerGroups, byOrder: byOrder };
       lastCombinedBouwResult = { orders: [], dayLog: [], warnings: [], startDate: mzLocalYesterday() };
       return lastMzResult;
@@ -4069,10 +4108,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     var today = mzTodayIso();
     // De Bouwplanning (kasten + vloerlades) rekent met eigen regels; die worden hier dag voor dag aangeroepen, zodat
     // ze weten wat Magazijnplanning al gepickt heeft, en Magazijnplanning weet wanneer de bouw klaar is.
-    var bpPlanner = (typeof window.maakBouwDagPlanner === 'function') ? window.maakBouwDagPlanner({ byOrder: byOrder, today: today, lookahead: MZ_LOOKAHEAD_DAYS }) : null;
+    var bpPlanner = (typeof window.maakBouwDagPlanner === 'function') ? window.maakBouwDagPlanner({ byOrder: byOrder, today: today, lookahead: LOOK }) : null;
     var prevIso = null;
 
-    for(var dayOffset = 0; dayOffset < MZ_LOOKAHEAD_DAYS; dayOffset++){
+    for(var dayOffset = 0; dayOffset < HORIZON; dayOffset++){
+      // vooruitblik: stoppen zodra elke order zijn laatste stap (controle) heeft gekregen
+      if(vooruit && dayOffset > 0 && !orders.some(function(o){ return !o.klaar && !o.controleOnIso; })) break;
       var iso = mzAddDaysIso(today, dayOffset);
       var weekday = mzFromIso(iso).getUTCDay();
       var capMinutes = mzCapMinutes(iso);
@@ -4108,7 +4149,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       // altijd door, dat is geen vroeg begonnen werk maar het afronden van iets dat al klaar ligt.
       var candidates = [];
       orders.forEach(function(o){
-        if(o.needsPick && !o.pickedOnIso && o.pickReadyIso <= iso && mzDaysBetween(today, o.dayKey) <= MZ_LOOKAHEAD_DAYS) candidates.push({ order:o, kind:'pick' });
+        if(o.needsPick && !o.pickedOnIso && o.pickReadyIso <= iso && mzDaysBetween(today, o.dayKey) <= LOOK) candidates.push({ order:o, kind:'pick' });
         if(!o.klaar && !o.controleOnIso){
           if(o.needsBuild){ if(o.buildFinishIso && o.buildFinishIso <= iso) candidates.push({ order:o, kind:'controle' }); }
           else if(o.pickedOnIso && o.pickedOnIso <= iso) candidates.push({ order:o, kind:'controle' });
@@ -4247,6 +4288,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       }
     });
 
+    if(vooruit) return { byOrder: byOrder };
     lastMzResult = { days: days, dealerGroups: dealerGroups, byOrder: byOrder };
 
     var bouwOrdersOut = bpRow.map(function(r){
@@ -4399,6 +4441,12 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var hint = document.createElement('div'); hint.className = 'mz-hint';
       hint.textContent = 'planbord: ' + mzShortDate(mzFromIso(o.dayKey));
       tdOrder.appendChild(hint);
+      var oordeel = window.getPlanbordDeadlineOordeel(o.sourceId);
+      if(oordeel){
+        var w = document.createElement('div'); w.className = 'mz-step warn';
+        w.textContent = 'geel streepje: ' + oordeel.tekst;
+        tdOrder.appendChild(w);
+      }
       tr.appendChild(tdOrder);
 
       var tdStatus = document.createElement('td');
@@ -4478,6 +4526,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   // Het Planbord toont een bordje anders zodra dat bordje (volgens Magazijnplanning) zijn deadline niet meer
   // haalt — na elke herberekening laten we het Planbord dus ook opnieuw tekenen.
   function mzRefreshPlanbordCards(){
+    mzBerekenVooruitblik();
     if (typeof refreshCardDeadlineBorders === 'function') refreshCardDeadlineBorders();
   }
 
