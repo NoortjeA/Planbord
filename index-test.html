@@ -737,6 +737,8 @@
 .mz-page .mz-step.warn{ color:var(--red); font-weight:700; }
 .mz-page .mz-step.pending{ color:var(--ink-faint,var(--muted)); font-style:italic; }
 .mz-page .mz-step.done{ color:var(--status-green); }
+.mz-page .mz-open-bordje{ cursor:pointer; text-decoration:underline; text-decoration-color:var(--brand-yellow); text-underline-offset:3px; }
+.mz-page .mz-open-bordje:hover{ color:var(--brand-dark); background:var(--brand-yellow); }
 
 /* ===== Bouwplanning (page 2) — scoped under #page-bouwplanning ===== */
 #page-bouwplanning{
@@ -4622,6 +4624,24 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     return 6; // wit — nieuw
   }
 
+  // Opent het bordje van deze order in het bewerk-scherm van het Planbord (zelfde scherm, zelfde opslag).
+  function mzOpenBordje(cardId){
+    var pb = (typeof window.getPlanbordState === 'function') ? window.getPlanbordState() : null;
+    if(!pb || !pb.cards || typeof openModal !== 'function') return;
+    // Het bewerk-scherm staat in de HTML binnen het Planbord-tabblad (en is dus onzichtbaar als dat tabblad dicht
+    // is). Alleen tijdens het gebruik wordt het daarom direct onder <body> gehangen — zelfde scherm, zelfde
+    // knoppen en opslag; de HTML zelf blijft waar hij staat.
+    ['overlay','nameOverlay'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.parentNode !== document.body) document.body.appendChild(el);
+    });
+    var dayKeys = Object.keys(pb.cards);
+    for(var i=0; i<dayKeys.length; i++){
+      var c = (pb.cards[dayKeys[i]] || []).filter(function(x){ return x.id === cardId; })[0];
+      if(c){ openModal(dayKeys[i], c); return; }
+    }
+  }
+
   function mzRenderOrders(){
     var data = mzCollect();
     var body = document.getElementById('mz_order_body');
@@ -4650,6 +4670,10 @@ document.querySelectorAll(".page-tab").forEach(btn => {
 
       var tdOrder = document.createElement('td');
       var strong = document.createElement('strong'); strong.textContent = o.ordernr;
+      // Klik op het ordernummer: het bordje openen in hetzelfde bewerk-scherm als op het Planbord
+      strong.className = 'mz-open-bordje';
+      strong.title = 'Bordje openen en bewerken';
+      strong.addEventListener('click', function(){ mzOpenBordje(o.sourceId); });
       tdOrder.appendChild(strong);
       if(o.klant) tdOrder.appendChild(document.createTextNode(' · ' + o.klant));
       var hint = document.createElement('div'); hint.className = 'mz-hint';
