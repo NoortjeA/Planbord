@@ -936,11 +936,12 @@
 #page-bouwplanning table.bp-vl-table td.bp-vl-bordjes select{width:100%;}
 #page-bouwplanning .bp-modus{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--ink-soft); margin-bottom:8px;}
 #page-bouwplanning .bp-modus button{font-size:11px; padding:3px 8px;}
-#page-bouwplanning .bp-wl-row{display:grid; grid-template-columns:14px 34px 1fr auto; gap:6px; align-items:center; padding:6px 4px; border-bottom:1px solid var(--line); font-size:12.5px; background:var(--panel);}
+#page-bouwplanning .bp-wl-row{display:grid; grid-template-columns:16px 14px 34px 1fr auto; gap:6px; align-items:center; padding:6px 4px; border-bottom:1px solid var(--line); font-size:12.5px; background:var(--panel);}
 #page-bouwplanning .bp-wl-row.dragging{opacity:.4;}
 #page-bouwplanning .bp-wl-row.drop-before{box-shadow: inset 0 3px 0 0 var(--brand-yellow);}
 #page-bouwplanning .bp-wl-row.drop-after{box-shadow: inset 0 -3px 0 0 var(--brand-yellow);}
 #page-bouwplanning .bp-wl-handle{cursor:grab; color:var(--ink-faint);}
+#page-bouwplanning .bp-wl-vast{margin:0; cursor:pointer;}
 #page-bouwplanning .bp-soort{font-size:10px; font-weight:800; text-align:center; border-radius:3px; padding:1px 0; border:1px solid var(--brand-dark);}
 #page-bouwplanning .bp-soort.kast{background:#fff;}
 #page-bouwplanning .bp-soort.vl{background:var(--brand-dark); color:#fff;}
@@ -1229,7 +1230,7 @@
           <div class="body">
             <div id="bpModus" class="bp-modus"></div>
             <div id="bpWerklijst"></div>
-            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "gewenst klaar" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Kasten worden gepickt en gebouwd vanaf 10 werkdagen vóór de leverdatum, vloerlades vanaf 25 werkdagen vóór "gewenst klaar" (werkdag = een dag waarop minstens één medewerker is ingeroosterd). Een vloerlade-run zonder "gewenst klaar" wacht. Orders worden om en om over de medewerkers verdeeld: wie het eerst vrij is, pakt de volgende. Sleep je een regel, dan wordt hij ook echt op die plek ingepland, ook als hij nog niet gepickt of aanwezig is (met een waarschuwing).</p>
+            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "gewenst klaar" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Kasten worden gepickt en gebouwd vanaf 10 werkdagen vóór de leverdatum, vloerlades vanaf 25 werkdagen vóór "gewenst klaar" (werkdag = een dag waarop minstens één medewerker is ingeroosterd). Een vloerlade-run zonder "gewenst klaar" wacht. Orders worden om en om over de medewerkers verdeeld: wie het eerst vrij is, pakt de volgende. Sleep je een regel, dan wordt hij ook echt op die plek ingepland, ook als hij nog niet gepickt of aanwezig is (met een waarschuwing). Zet je het vinkje vóór een regel aan, dan staat hij vast: hij blijft op die plek staan als je terugzet naar automatisch. Vastzetten gaat van boven af (eerst de regel erboven); zet je een vinkje uit, dan komen de regels eronder ook weer los. Slepen kan altijd.</p>
           </div>
         </section>
       </div>
@@ -2700,6 +2701,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     vlRuns: [],     // [{id, run, bestelnummer, aantal, datumAanwezig, gewensteEinddatum, gestart, gebouwd, samenwerken}]
     handVolgorde: null, // null = automatische volgorde; anders de zelf gesleepte volgorde (lijst van ids)
     handmatig: [],      // ids die met de hand versleept zijn (voor het labeltje "met de hand")
+    vast: [],           // ids die zijn vastgezet: ze houden hun plek in de werklijst als je terugzet naar automatisch
     samen: {}           // id -> true: meerdere mensen mogen tegelijk aan deze order/run werken
   };
 
@@ -2748,6 +2750,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     if (!parsed.vlRuns) parsed.vlRuns = [];
     if (parsed.handVolgorde === undefined) parsed.handVolgorde = null;
     if (!parsed.handmatig) parsed.handmatig = [];
+    if (!parsed.vast) parsed.vast = [];
     if (!parsed.samen) parsed.samen = {};
     (parsed.medewerkers||[]).forEach(function(m){
       if (m.kasten === undefined) m.kasten = true;
@@ -3209,8 +3212,9 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     if (res.handModus){
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = '↻ Terug naar automatisch';
-      btn.addEventListener('click', function(){ state.handVolgorde = null; state.handmatig = []; recalc(); });
+      var aantalVast = res.items.filter(function(it){ return state.vast.indexOf(it.id) !== -1; }).length;
+      btn.textContent = aantalVast ? '↻ Terug naar automatisch (vastgezette blijven staan)' : '↻ Terug naar automatisch';
+      btn.addEventListener('click', terugNaarAutomatisch);
       modus.appendChild(btn);
     }
     var lijst = werklijstVolgorde(res);
@@ -3220,11 +3224,20 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       return;
     }
     var pos = res.handModus ? (function(){ var p = {}; state.handVolgorde.forEach(function(id, i){ p[id] = i; }); return p; })() : null;
-    lijst.forEach(function(it){
+    lijst.forEach(function(it, idx){
       var row = document.createElement('div');
-      row.className = 'bp-wl-row';
+      var isVast = state.vast.indexOf(it.id) !== -1;
+      row.className = 'bp-wl-row' + (isVast ? ' vast' : '');
       row.draggable = true;
       row.dataset.id = it.id;
+
+      // Vastzetten gaat op volgorde van boven af: alleen als de regel erboven ook vast staat.
+      var bovenVast = idx === 0 || state.vast.indexOf(lijst[idx - 1].id) !== -1;
+      var vastCb = document.createElement('input'); vastCb.type = 'checkbox'; vastCb.className = 'bp-wl-vast'; vastCb.checked = isVast;
+      vastCb.disabled = !isVast && !bovenVast;
+      vastCb.title = isVast ? 'Vastgezet: blijft op deze plek staan bij "terug naar automatisch". Vinkje uit zet ook de regels eronder weer los.'
+        : (bovenVast ? 'Vastzetten op deze plek' : 'Zet eerst de regel erboven vast');
+      vastCb.addEventListener('change', function(){ zetVast(it.id, vastCb.checked); });
 
       var handle = document.createElement('span'); handle.className = 'bp-wl-handle'; handle.textContent = '⠿'; handle.title = 'Sleep om de volgorde zelf te bepalen';
       var soort = document.createElement('span'); soort.className = 'bp-soort ' + it.soort; soort.textContent = it.soort === 'kast' ? 'KAST' : 'VL';
@@ -3234,6 +3247,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       naam.appendChild(document.createTextNode(it.naam + ' · ' + it.aantal + 'x'));
       if (it.geel) { var t1 = document.createElement('span'); t1.className = 'bp-tag geel'; t1.textContent = it.soort === 'kast' ? 'wordt gebouwd' : 'al begonnen'; naam.appendChild(t1); }
       if (it.spoed) { var t2 = document.createElement('span'); t2.className = 'bp-tag'; t2.textContent = 'spoed'; naam.appendChild(t2); }
+      if (isVast) { var t6 = document.createElement('span'); t6.className = 'bp-tag hand'; t6.textContent = 'vast'; naam.appendChild(t6); }
       if (state.handmatig.indexOf(it.id) !== -1) { var t3 = document.createElement('span'); t3.className = 'bp-tag hand'; t3.textContent = 'met de hand'; naam.appendChild(t3); }
       if (pos && !pos.hasOwnProperty(it.id)) { var t4 = document.createElement('span'); t4.className = 'bp-tag hand'; t4.textContent = 'nieuw'; t4.title = 'Nieuw sinds je de volgorde zelf hebt bepaald — staat onderaan tot je hem versleept'; naam.appendChild(t4); }
       if (res.handModus && state.handmatig.indexOf(it.id) !== -1 && !it.geel && it.start && !res.volgensRegels(it, it.start)){
@@ -3282,7 +3296,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         var w = waaromNietIngepland(it, res);
         klaar.innerHTML = '<span class="' + (w.rood ? 'bp-laat' : 'bp-neutraal') + '">niet ingepland</span>';
       }
-      row.appendChild(handle); row.appendChild(soort); row.appendChild(mid); row.appendChild(klaar);
+      row.appendChild(vastCb); row.appendChild(handle); row.appendChild(soort); row.appendChild(mid); row.appendChild(klaar);
 
       row.addEventListener('dragstart', function(e){
         draggedId = it.id; dragInProgress = true; row.classList.add('dragging');
@@ -3323,6 +3337,47 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     recalc();
   }
   window.bpVerplaats = verplaats; // voor de geautomatiseerde tests
+
+  // Vinkje "vast": de regel houdt zijn plek in de werklijst. Vanaf dat moment is de getoonde volgorde de vaste
+  // volgorde (net als bij slepen), zodat een vastgezette regel niet meer verschuift als de automatische
+  // volgorde verandert.
+  function zetVast(id, aan){
+    var i = state.vast.indexOf(id);
+    if (aan && i === -1) state.vast.push(id);
+    if (!aan){
+      // vastzetten gaat van boven af: deze regel losmaken maakt ook alles eronder los
+      var vanaf = laatsteWerklijstIds.indexOf(id);
+      var los = vanaf === -1 ? [id] : laatsteWerklijstIds.slice(vanaf);
+      state.vast = state.vast.filter(function(v){ return los.indexOf(v) === -1; });
+    }
+    if (aan) state.handVolgorde = laatsteWerklijstIds.slice();
+    recalc();
+  }
+  window.bpZetVast = zetVast; // voor de geautomatiseerde tests
+
+  // Terug naar automatisch: alleen de regels die niet zijn vastgezet krijgen weer de volgorde van de planner.
+  // Een vastgezette regel blijft op zijn plek (bijv. plek 1-4 en 7); de rest vult de plekken eromheen op.
+  function terugNaarAutomatisch(){
+    var huidig = laatsteWerklijstIds.slice();
+    state.vast = state.vast.filter(function(id){ return huidig.indexOf(id) !== -1; }); // gebouwd/verdwenen: niet meer vast
+    var opPlek = {};
+    state.vast.forEach(function(id){ opPlek[huidig.indexOf(id)] = id; });
+    var bewaarHand = state.handmatig.filter(function(id){ return state.vast.indexOf(id) !== -1; });
+    state.handVolgorde = null; state.handmatig = [];
+    if (!state.vast.length){ recalc(); return; }
+    recalcView(); // eerst het voorstel van de planner berekenen
+    var rest = laatsteWerklijstIds.filter(function(id){ return state.vast.indexOf(id) === -1; });
+    var nieuw = [];
+    for (var p = 0; p < huidig.length; p++){
+      if (opPlek.hasOwnProperty(p)) nieuw.push(opPlek[p]);
+      else if (rest.length) nieuw.push(rest.shift());
+    }
+    nieuw = nieuw.concat(rest);
+    state.handVolgorde = nieuw;
+    state.handmatig = bewaarHand;
+    recalc();
+  }
+  window.bpTerugNaarAutomatisch = terugNaarAutomatisch; // voor de geautomatiseerde tests
 
   function renderOnplanbaar(res){
     var el = document.getElementById('bpOnplanbaar');
