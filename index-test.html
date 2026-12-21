@@ -1278,7 +1278,7 @@
           <div class="body">
             <div id="bpModus" class="bp-modus"></div>
             <div id="bpWerklijst"></div>
-            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "klaar uiterlijk" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Kasten worden gepickt en gebouwd vanaf 10 werkdagen vóór de leverdatum (zo dicht mogelijk op de dag dat ze weg moeten); vloerlades zo snel mogelijk nadat ze binnen zijn (werkdag = een dag waarop minstens één medewerker is ingeroosterd). Vloerlades moeten uiterlijk de werkdag vóór de bordjesdatum klaar zijn, net als kasten. Een vloerlade-run zonder bordje wordt wel gebouwd, maar krijgt een rode waarschuwing. Orders worden om en om over de medewerkers verdeeld: wie het eerst vrij is, pakt de volgende. Sleep je een regel, dan wordt hij ook echt op die plek ingepland, ook als hij nog niet gepickt of aanwezig is (met een waarschuwing). Zet je het vinkje vóór een regel aan, dan staat hij vast: hij blijft op die plek staan als je terugzet naar automatisch. Vastzetten gaat van boven af (eerst de regel erboven); zet je een vinkje uit, dan komen de regels eronder ook weer los. Slepen kan altijd.</p>
+            <p class="hint">Volgorde van voorrang: 1) kasten-status geel en vloerlade-runs waar al aan begonnen is, 2) kasten die binnen 2 werkdagen weg moeten en vloerlade-runs waarvan "klaar uiterlijk" krap wordt (vroegste datum eerst), 3) overige aanwezige vloerlade-runs (oudste "aanwezig" eerst), 4) overige kasten. Kasten worden gepickt en gebouwd vanaf 10 werkdagen vóór de leverdatum (zo dicht mogelijk op de dag dat ze weg moeten); vloerlades zo snel mogelijk nadat ze binnen zijn (werkdag = een dag waarop minstens één medewerker is ingeroosterd). Vloerlades moeten uiterlijk de werkdag vóór de bordjesdatum klaar zijn, net als kasten. Heeft een vloerlade-run (nog) geen bordje, dan kun je zelf een "gewenst klaar"-datum invullen. Orders worden om en om over de medewerkers verdeeld: wie het eerst vrij is, pakt de volgende. Sleep je een regel, dan wordt hij ook echt op die plek ingepland, ook als hij nog niet gepickt of aanwezig is (met een waarschuwing). Zet je het vinkje vóór een regel aan, dan staat hij vast: hij blijft op die plek staan als je terugzet naar automatisch. Vastzetten gaat van boven af (eerst de regel erboven); zet je een vinkje uit, dan komen de regels eronder ook weer los. Slepen kan altijd.</p>
           </div>
         </section>
       </div>
@@ -1300,7 +1300,7 @@
           <tbody id="bpVlBody"></tbody>
         </table>
         <button type="button" class="add" id="bpAddVl">+ Vloerlade-run toevoegen</button>
-        <p class="hint">Een run kan gebouwd worden vanaf de dag ná "datum aanwezig" (er hoeft niets gepickt te worden). Een run wordt altijd helemaal gebouwd. Koppel bordjes aan een run: "klaar uiterlijk" is dan automatisch de werkdag vóór de vroegste bordjesdatum (net als bij kasten), en een bordje krijgt een geel streepje als zijn vloerlades niet op tijd klaar zijn. Elke run hoort bij een bordje: zonder bordje wordt hij wel zo snel mogelijk gebouwd, maar staat er een rode waarschuwing bij. Zet "Gebouwd" aan zodra hij af is; dan telt hij niet meer mee.</p>
+        <p class="hint">Een run kan gebouwd worden vanaf de dag ná "datum aanwezig" (er hoeft niets gepickt te worden). Een run wordt altijd helemaal gebouwd. Koppel bordjes aan een run: "klaar uiterlijk" is dan automatisch de werkdag vóór de vroegste bordjesdatum (net als bij kasten), en een bordje krijgt een geel streepje als zijn vloerlades niet op tijd klaar zijn. Zonder bordje kun je zelf een "gewenst klaar"-datum invullen; de run wordt ook dan zo snel mogelijk gebouwd. Zet "Gebouwd" aan zodra hij af is; dan telt hij niet meer mee.</p>
       </div>
     </section>
   </div>
@@ -3376,7 +3376,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
     return g.map(function(b){ return kaarten[b.cardId].dayKey; }).sort()[0];
   }
   // Vloerlades moeten net als kasten uiterlijk de werkdag vóór de bordjesdatum klaar zijn (de bordjesdatum is de
-  // dag van controle/inpakken). De datum komt altijd van het bordje; zonder bordje is er geen datum (waarschuwing).
+  // dag van controle/inpakken). Zonder gekoppeld bordje geldt de zelf ingevulde "gewenst klaar"-datum (mag leeg zijn).
   function vorigeWerkdag(iso){
     var cur = addDaysIso(iso, -1), guard = 0;
     while (!isBouwWerkdag(fromIso(cur).getDay()) && guard < 14){ cur = addDaysIso(cur, -1); guard++; }
@@ -3384,7 +3384,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   }
   function vlDeadline(r, kaarten){
     var b = vlBordjesDatum(r, kaarten);
-    return b ? vorigeWerkdag(b) : '';
+    return b ? vorigeWerkdag(b) : (r.gewensteEinddatum || '');
   }
 
   // ---------- de rekenregels ----------
@@ -3656,7 +3656,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
   function klaarKlasse(it){
     if (!it.eind) return 'bp-laat';
     if (!it.deadline) return 'bp-neutraal';
-    if (it.soort === 'vl') return it.eind <= it.deadline ? 'bp-ok' : 'bp-laat'; // vloerlades: "klaar uiterlijk" is al de dag ervoor
+    if (it.soort === 'vl' && it.bordjesDatum) return it.eind <= it.deadline ? 'bp-ok' : 'bp-laat'; // vloerlades met bordje: "klaar uiterlijk" is al de dag ervoor
     if (it.eind < it.deadline) return 'bp-ok';
     if (it.eind === it.deadline) return 'bp-op';
     return 'bp-laat';
@@ -3771,8 +3771,8 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         }
       } else {
         delen.push(it.aanwezig ? 'aanwezig ' + dm(it.aanwezig) : 'datum aanwezig ontbreekt');
-        if (it.deadline) delen.push('bordje ' + dm(it.bordjesDatum) + ' · klaar uiterlijk ' + dm(it.deadline));
-        else delen.push('geen bordje — actie nodig');
+        if (it.bordjesDatum) delen.push('bordje ' + dm(it.bordjesDatum) + ' · klaar uiterlijk ' + dm(it.deadline));
+        else if (it.deadline) delen.push('gewenst klaar ' + dm(it.deadline));
       }
       sub.textContent = delen.join(' · ');
       var samenLbl = document.createElement('label');
@@ -3796,7 +3796,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       var klaar = document.createElement('div'); klaar.className = 'bp-wl-klaar';
       if (it.eind){
         klaar.innerHTML = '<span class="' + klaarKlasse(it) + '">klaar ' + escapeHtml(kortDatum(it.eind)) + '</span>' +
-          (it.soort === 'kast' && it.deadline && it.eind === it.deadline ? '<div class="bp-wl-sub bp-op">op de datum</div>' : '') +
+          ((it.soort === 'kast' || !it.bordjesDatum) && it.deadline && it.eind === it.deadline ? '<div class="bp-wl-sub bp-op">op de datum</div>' : '') +
           (it.deadline && it.eind > it.deadline ? '<div class="bp-wl-sub bp-laat">te laat</div>' : '');
       } else {
         var w = waaromNietIngepland(it, res);
@@ -3918,8 +3918,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       (w.rood ? rood : grijs).push({ it: it, w: w });
     });
     var laat = res.items.filter(function(it){ return it.eind && it.deadline && it.eind > it.deadline; });
-    var zonderBordje = res.items.filter(function(it){ return it.soort === 'vl' && !it.deadline; });
-    if (rood.length || laat.length || zonderBordje.length){
+    if (rood.length || laat.length){
       var blok = document.createElement('div'); blok.className = 'bp-rood-blok';
       var html = '';
       if (rood.length){
@@ -3929,12 +3928,7 @@ document.querySelectorAll(".page-tab").forEach(btn => {
       }
       if (laat.length){
         html += '<b' + (rood.length ? ' style="display:block;margin-top:8px;"' : '') + '>Later klaar dan de datum (' + laat.length + ')</b><ul class="bp-blok-lijst">' + laat.map(function(it){
-          return '<li>' + escapeHtml(it.naam) + ': klaar ' + escapeHtml(kortDatum(it.eind)) + ', ' + (it.soort === 'kast' ? 'planbord ' : 'uiterlijk ') + escapeHtml(kortDatum(it.deadline)) + '</li>';
-        }).join('') + '</ul>';
-      }
-      if (zonderBordje.length){
-        html += '<b' + ((rood.length || laat.length) ? ' style="display:block;margin-top:8px;"' : '') + '>Vloerlade-runs zonder bordje — actie nodig (' + zonderBordje.length + ')</b><ul class="bp-blok-lijst">' + zonderBordje.map(function(it){
-          return '<li>' + escapeHtml(it.naam) + ' (' + it.aantal + 'x): elke order hoort een bordje te hebben; koppel het bordje bij Vloerlades</li>';
+          return '<li>' + escapeHtml(it.naam) + ': klaar ' + escapeHtml(kortDatum(it.eind)) + ', ' + (it.soort === 'kast' ? 'planbord ' : (it.bordjesDatum ? 'uiterlijk ' : 'gewenst ')) + escapeHtml(kortDatum(it.deadline)) + '</li>';
         }).join('') + '</ul>';
       }
       blok.innerHTML = html;
@@ -4117,11 +4111,10 @@ document.querySelectorAll(".page-tab").forEach(btn => {
         tdG.appendChild(tdGs);
         tr.appendChild(tdG);
       } else {
-        var tdGv = document.createElement('td'); tdGv.className = 'bp-vl-gewenst';
-        if (!r.gebouwd){
-          var leeg = document.createElement('div'); leeg.className = 'bp-wl-sub bp-laat'; leeg.textContent = 'geen bordje — actie nodig';
-          tdGv.appendChild(leeg);
-        }
+        // geen bordje gekoppeld: zelf een "gewenst klaar"-datum invullen (mag leeg blijven)
+        var tdGv = veld('gewensteEinddatum', 'date');
+        var tdGvs = document.createElement('div'); tdGvs.className = 'bp-wl-sub'; tdGvs.textContent = 'zelf ingevuld';
+        tdGv.appendChild(tdGvs);
         tr.appendChild(tdGv);
       }
       tr.appendChild(bordjesCel(r, kaarten));
