@@ -245,6 +245,12 @@
     align-items:baseline;
     justify-content:space-between;
   }
+  .week-title-row{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    column-gap:10px;
+  }
   .week-num{
     font-size:22px;
     font-weight:900;
@@ -1004,6 +1010,7 @@
     <input type="text" class="order-jump-input" id="orderJumpInput" placeholder="Ga naar order…" title="Typ een ordernummer en druk op Enter">
     <button class="btn small" id="legendBtn">Legenda</button>
     <button class="btn small" id="logBtn">Log</button>
+    <button class="btn small" id="backupBtn" title="Back-up maken of terugzetten">Back-up</button>
     <div class="view-controls">
       <div class="week-count-toggle" title="Wijzigt alleen jouw eigen weergave">
         <button class="wct-btn" data-count="day">1 dag</button>
@@ -1076,6 +1083,38 @@
     <div id="logList" style="max-height:420px; overflow-y:auto; font-size:12.5px;"></div>
     <div class="modal-actions" style="justify-content:flex-end;">
       <button class="btn" id="logCloseBtn">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="backupOverlay">
+  <div class="modal" style="max-width:500px;">
+    <h2>Back-up</h2>
+    <div id="backupStap1">
+      <p style="font-size:13px; margin:0 0 6px;"><b>Back-up maken</b> — slaat alle gedeelde gegevens op als bestand op deze computer: bordjes, mededelingen en log van het Planbord, de Werkplaatsplanning (medewerkers, vloerlades, vastgezette regels en dagen) en de instellingen van de Magazijnplanning. Je eigen weergave (welke week je bekijkt) zit er niet in.</p>
+      <button class="btn primary" id="backupMaakBtn">Back-up downloaden</button>
+      <p id="backupMaakMelding" style="font-size:12px; margin:6px 0 0; min-height:16px;"></p>
+      <hr style="border:none; border-top:1px solid var(--line-soft); margin:14px 0;">
+      <p style="font-size:13px; margin:0 0 6px;"><b>Back-up terugzetten</b> — kies een eerder gedownload back-upbestand. Je ziet eerst wat erin zit, er verandert nog niets.</p>
+      <p id="backupWaarVersie" style="font-size:12px; margin:0 0 8px; color:var(--muted);"></p>
+      <button class="btn" id="backupKiesBtn">Back-upbestand kiezen…</button>
+      <input type="file" id="backupBestand" accept=".json,application/json" style="display:none;">
+      <p id="backupKiesMelding" style="font-size:12px; margin:6px 0 0; color:var(--red); font-weight:700; min-height:16px;"></p>
+    </div>
+    <div id="backupStap2" style="display:none;">
+      <div id="backupInhoud" style="font-size:13px; background:var(--paper); border:1px solid var(--line-soft); border-radius:6px; padding:10px 12px; margin-bottom:10px;"></div>
+      <div id="backupWaarschuwing" style="font-size:13px; border:2px solid var(--red); border-radius:6px; padding:10px 12px; margin-bottom:10px;"></div>
+      <label style="display:flex; gap:8px; align-items:flex-start; font-size:13px; font-weight:700; cursor:pointer;">
+        <input type="checkbox" id="backupAkkoord" style="margin-top:2px;">
+        <span id="backupAkkoordTekst"></span>
+      </label>
+      <p id="backupTerugMelding" style="font-size:12px; margin:8px 0 0; font-weight:700; min-height:16px;"></p>
+    </div>
+    <div class="modal-actions" style="justify-content:flex-end;">
+      <div class="right">
+        <button class="btn" id="backupTerugBtn" style="display:none;">Terugzetten</button>
+        <button class="btn" id="backupSluitBtn">Sluiten</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1689,10 +1728,12 @@ function renderWeekCol(col, wide){
   head.innerHTML = `
     <div class="week-head-top">
       <div>
-        <div class="week-num">Week ${col.isoWeek}</div>
+        <div class="week-title-row">
+          <div class="week-num">Week ${col.isoWeek}</div>
+          <div class="week-range">${fmtDMY(col.monday)} – ${fmtDMY(endDate)}</div>
+          ${kastenTotal > 0 ? `<div class="week-kasten-total">K: ${kastenRemaining} / ${kastenTotal}</div>` : ""}
+        </div>
         <div class="week-accent"></div>
-        <div class="week-range">${fmtDMY(col.monday)} – ${fmtDMY(endDate)}</div>
-        ${kastenTotal > 0 ? `<div class="week-kasten-total">K: ${kastenRemaining} / ${kastenTotal}</div>` : ""}
       </div>
     </div>
     <div class="notices" id="notices-${wk}"></div>
@@ -2543,6 +2584,198 @@ document.getElementById("logBtn").addEventListener("click", () => {
 });
 document.getElementById("logCloseBtn").addEventListener("click", () => {
   document.getElementById("logOverlay").classList.remove("open");
+});
+/* ---------- back-up maken en terugzetten ---------- */
+// Een back-up is één bestand met de gedeelde gegevens van alle pagina's. Terugzetten schrijft die gegevens via
+// dezelfde opslag-functies terug als de pagina's zelf gebruiken (in de testversie dus alleen naar de testopslag).
+const BACKUP_KEYS = [
+  { key: "planbord-data-v1",     naam: "Planbord" },
+  { key: "bouwplanning-data-v1", naam: "Werkplaatsplanning" },
+  { key: "magazijn-data-v1",     naam: "Magazijnplanning" }
+];
+const BACKUP_IN_TESTVERSIE = (typeof MOCK_LS_KEY !== "undefined");
+// Alleen deze Microsoft-accounts mogen in het echte Planbord een back-up terugzetten (downloaden mag iedereen).
+// Opgeslagen als SHA-256 van het inlog-e-mailadres (kleine letters), zodat het adres zelf niet leesbaar in de code staat.
+// In de testversie mag iedereen terugzetten: daar worden alleen de testgegevens in de eigen browser vervangen.
+const BACKUP_TERUGZETTEN_ACCOUNTS = [
+  "6a78a5369274cd0d25c4943f82ecdc016ccffdfd6b4fe3b898ec6efac2ba75ec" // Noortje
+];
+async function backupMagTerugzetten(){
+  if(BACKUP_IN_TESTVERSIE) return true;
+  const wie = msalAccount ? String(msalAccount.username || "").trim().toLowerCase() : "";
+  if(!wie || !window.crypto || !crypto.subtle) return false;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(wie));
+  const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, "0")).join("");
+  return BACKUP_TERUGZETTEN_ACCOUNTS.indexOf(hex) !== -1;
+}
+let backupGekozen = null;
+
+function backupTijdTekst(iso){
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return "onbekend";
+  return d.toLocaleString("nl-NL", { weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+function backupResetScherm(){
+  backupGekozen = null;
+  document.getElementById("backupStap1").style.display = "";
+  document.getElementById("backupStap2").style.display = "none";
+  document.getElementById("backupTerugBtn").style.display = "none";
+  document.getElementById("backupMaakMelding").textContent = "";
+  document.getElementById("backupKiesMelding").textContent = "";
+  document.getElementById("backupTerugMelding").textContent = "";
+  document.getElementById("backupAkkoord").checked = false;
+  document.getElementById("backupBestand").value = "";
+  document.getElementById("backupWaarVersie").textContent = BACKUP_IN_TESTVERSIE
+    ? "Dit is de testversie: terugzetten vervangt alleen de testgegevens in deze browser. Het echte Planbord blijft ongemoeid."
+    : "Dit is het echte Planbord: terugzetten vervangt de gegevens voor iedereen.";
+  document.getElementById("backupKiesBtn").style.display = "none";
+  backupMagTerugzetten().then(magTerug => {
+    document.getElementById("backupKiesBtn").style.display = magTerug ? "" : "none";
+    if(!magTerug) document.getElementById("backupWaarVersie").textContent = "Terugzetten in het echte Planbord kan alleen Noortje doen. Vraag het haar als dat nodig is.";
+  });
+}
+document.getElementById("backupBtn").addEventListener("click", () => {
+  backupResetScherm();
+  document.getElementById("backupOverlay").classList.add("open");
+});
+document.getElementById("backupSluitBtn").addEventListener("click", () => {
+  document.getElementById("backupOverlay").classList.remove("open");
+});
+
+document.getElementById("backupMaakBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("backupMaakBtn");
+  const melding = document.getElementById("backupMaakMelding");
+  btn.disabled = true;
+  melding.style.color = "var(--muted)";
+  melding.textContent = "Bezig met ophalen…";
+  try{
+    const gegevens = {};
+    for(const k of BACKUP_KEYS){
+      const item = await graphGetItemByKey(k.key);
+      gegevens[k.key] = (item && item.fields && item.fields.Data) ? JSON.parse(item.fields.Data) : null;
+    }
+    const nu = new Date();
+    const backup = {
+      soort: "planbord-backup",
+      versie: 1,
+      gemaakt: nu.toISOString(),
+      gemaaktDoor: username || "onbekend",
+      bron: BACKUP_IN_TESTVERSIE ? "testversie" : "echt Planbord",
+      gegevens: gegevens
+    };
+    const pad = n => String(n).padStart(2, "0");
+    const bestandsnaam = "Planbord-backup-" + nu.getFullYear() + "-" + pad(nu.getMonth()+1) + "-" + pad(nu.getDate()) +
+      "-" + pad(nu.getHours()) + pad(nu.getMinutes()) + (BACKUP_IN_TESTVERSIE ? "-TESTVERSIE" : "") + ".json";
+    const blob = new Blob([JSON.stringify(backup, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = bestandsnaam;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    logAction("back-up gemaakt", bestandsnaam);
+    persist();
+    melding.style.color = "var(--brand-dark)";
+    melding.textContent = "Back-up gedownload: " + bestandsnaam;
+  }catch(e){
+    console.error(e);
+    melding.style.color = "var(--red)";
+    melding.textContent = "Back-up maken is mislukt. Controleer de verbinding en probeer het opnieuw.";
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("backupKiesBtn").addEventListener("click", () => {
+  document.getElementById("backupBestand").click();
+});
+document.getElementById("backupBestand").addEventListener("change", async (ev) => {
+  const melding = document.getElementById("backupKiesMelding");
+  melding.textContent = "";
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  let backup = null;
+  try{ backup = JSON.parse(await file.text()); }catch(e){ backup = null; }
+  const pb = backup && backup.gegevens ? backup.gegevens["planbord-data-v1"] : null;
+  if(!backup || backup.soort !== "planbord-backup" || !pb || !pb.cards){
+    melding.textContent = "Dit bestand is geen (bruikbare) Planbord-back-up. Er is niets veranderd.";
+    return;
+  }
+  backupGekozen = backup;
+  const bp = backup.gegevens["bouwplanning-data-v1"];
+  let aantalBordjes = 0;
+  Object.keys(pb.cards).forEach(dk => { aantalBordjes += (pb.cards[dk] || []).length; });
+  const inhoud = document.getElementById("backupInhoud");
+  inhoud.innerHTML = "<div style='font-weight:800; margin-bottom:4px;'>Inhoud van de back-up</div>" +
+    "<div>Gemaakt op: <b class='bk-tijd'></b></div>" +
+    "<div>Door: <span class='bk-door'></span> (uit het <span class='bk-bron'></span>)</div>" +
+    "<div>Bestand: <span class='bk-naam'></span></div>" +
+    "<ul style='margin:6px 0 0; padding-left:18px;'>" +
+      "<li><span class='bk-bordjes'></span> bordjes op het Planbord</li>" +
+      "<li class='bk-bp'></li>" +
+      "<li class='bk-mz'></li>" +
+    "</ul>";
+  inhoud.querySelector(".bk-tijd").textContent = backupTijdTekst(backup.gemaakt);
+  inhoud.querySelector(".bk-door").textContent = backup.gemaaktDoor || "onbekend";
+  inhoud.querySelector(".bk-bron").textContent = backup.bron || "onbekend";
+  inhoud.querySelector(".bk-naam").textContent = file.name;
+  inhoud.querySelector(".bk-bordjes").textContent = String(aantalBordjes);
+  inhoud.querySelector(".bk-bp").textContent = bp
+    ? "Werkplaatsplanning: " + ((bp.medewerkers || []).length) + " medewerkers, " + ((bp.vlRuns || []).length) + " vloerlade-runs"
+    : "Werkplaatsplanning: niet in deze back-up (blijft zoals het nu is)";
+  inhoud.querySelector(".bk-mz").textContent = backup.gegevens["magazijn-data-v1"]
+    ? "Magazijnplanning: instellingen en werkuren"
+    : "Magazijnplanning: niet in deze back-up (blijft zoals het nu is)";
+  document.getElementById("backupWaarschuwing").textContent = BACKUP_IN_TESTVERSIE
+    ? "Let op: alle gegevens in deze testversie worden vervangen door de back-up. Het echte Planbord verandert niet."
+    : "LET OP: dit vervangt ALLE gegevens in het echte Planbord, voor iedereen, door de stand van deze back-up. Alles wat na het maken van de back-up is veranderd, gaat verloren. Twijfel je? Maak dan eerst een back-up van de huidige stand.";
+  document.getElementById("backupAkkoordTekst").textContent = BACKUP_IN_TESTVERSIE
+    ? "Ja, vervang de gegevens in deze testversie door deze back-up."
+    : "Ja, ik weet zeker dat ik het echte Planbord wil terugzetten naar deze back-up.";
+  document.getElementById("backupAkkoord").checked = false;
+  document.getElementById("backupStap1").style.display = "none";
+  document.getElementById("backupStap2").style.display = "";
+  const terugBtn = document.getElementById("backupTerugBtn");
+  terugBtn.style.display = "";
+  terugBtn.disabled = true;
+  terugBtn.classList.remove("primary");
+});
+document.getElementById("backupAkkoord").addEventListener("change", (ev) => {
+  const terugBtn = document.getElementById("backupTerugBtn");
+  terugBtn.disabled = !ev.target.checked;
+  terugBtn.classList.toggle("primary", ev.target.checked);
+});
+document.getElementById("backupTerugBtn").addEventListener("click", async () => {
+  if(!backupGekozen || !document.getElementById("backupAkkoord").checked || !(await backupMagTerugzetten())) return;
+  const terugBtn = document.getElementById("backupTerugBtn");
+  const melding = document.getElementById("backupTerugMelding");
+  terugBtn.disabled = true;
+  melding.style.color = "var(--muted)";
+  melding.textContent = "Bezig met terugzetten…";
+  try{
+    for(const k of BACKUP_KEYS){
+      const obj = backupGekozen.gegevens[k.key];
+      if(!obj) continue; // niet in de back-up: dat deel blijft zoals het is
+      if(k.key === "planbord-data-v1"){
+        if(!obj.log) obj.log = [];
+        obj.log.push({ ts: Date.now(), user: username || "onbekend", action: "back-up teruggezet",
+          summary: "Alle gegevens teruggezet naar de back-up van " + backupTijdTekst(backupGekozen.gemaakt) });
+        if(obj.log.length > 200) obj.log = obj.log.slice(-200);
+      }
+      const json = JSON.stringify(obj);
+      const item = await graphGetItemByKey(k.key);
+      if(item) await graphUpdateItem(item.id, json);
+      else await graphCreateItem(k.key, json);
+    }
+    melding.style.color = "var(--brand-dark)";
+    melding.textContent = "Teruggezet. De pagina wordt opnieuw geladen…";
+    setTimeout(() => { window.location.reload(); }, 800);
+  }catch(e){
+    console.error(e);
+    melding.style.color = "var(--red)";
+    melding.textContent = "Terugzetten is mislukt (mogelijk maar gedeeltelijk). Controleer de verbinding en probeer het opnieuw.";
+    terugBtn.disabled = false;
+  }
 });
 // Navigeert naar de week die 'dayKey' bevat (schakelt zo nodig naar het Planbord-tabblad) en laat het bordje
 // even oplichten zodat je 'm meteen terugvindt — gebruikt door het "ga naar order"-zoekveld hierboven.
