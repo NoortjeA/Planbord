@@ -2417,6 +2417,7 @@ function openModal(dayKey, card){
       document.getElementById("f_aanwezig_datum").value = card.aanwezigDatum || "";
       document.getElementById("f_gewenste_leverdatum").value = card.gewensteLeverdatum || "";
       document.getElementById("f_kasten_aantal").value = card.kastenAantal || "";
+      updateKastenStatusVeld(); // eerst de keuzes laten passen bij de orderstatus, anders valt "wordt gebouwd"/"gebouwd" weg
       document.getElementById("f_kasten_status").value = card.kastenStatus || "";
       updateKastenStatusVeld();
       currentExtras = (card.extras || []).map(ex => ({...ex}));
